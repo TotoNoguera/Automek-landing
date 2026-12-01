@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { OFFER, SITE_URL, formatPrecio, whatsAppHref } from "@/lib/landing";
-import { CampaignBar } from "@/components/landing/Campaign";
+import { SITE_URL, whatsAppHref } from "@/lib/landing";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { Hero } from "@/components/landing/Hero";
 import { Problems } from "@/components/landing/Problems";
-import { Tour } from "@/components/landing/Tour";
-import { Features } from "@/components/landing/Features";
-import { StickyCta } from "@/components/landing/StickyCta";
-import { WhatsAppCta } from "@/components/landing/primitives";
+import { Benefits } from "@/components/landing/Benefits";
+import { DemoSection } from "@/components/landing/DemoSection";
+import { Trust } from "@/components/landing/Trust";
+import { Process } from "@/components/landing/Process";
 import { Pricing } from "@/components/landing/Pricing";
 import { Faq } from "@/components/landing/Faq";
 import { FinalCta, LandingFooter } from "@/components/landing/Closing";
+import { StickyCta } from "@/components/landing/StickyCta";
+import { WhatsAppCta } from "@/components/landing/primitives";
 import { MetaPixel } from "@/components/landing/MetaPixel";
 
 const title = "AUTOMEK — Sistema de gestión para talleres mecánicos";
 const description =
-  "Turnos, presupuestos, órdenes de trabajo, stock y caja de tu taller en un solo lugar. Implementación, capacitación y soporte incluidos.";
-const ogImage = { url: "/landing/og.jpg", width: 1200, height: 630, alt: "AUTOMEK: sistema de gestión para talleres mecánicos" };
+  "Mirá qué auto está listo, quién te debe, cuánto entró y qué repuesto reponer. Sistema de gestión para talleres mecánicos.";
+const ogImage = { url: "/landing/og.jpg", width: 1200, height: 630, alt: "AUTOMEK: sabé qué auto está listo, quién te debe y cuánto entró" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,28 +34,22 @@ export default function LandingPage() {
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white">
         Saltar al contenido
       </a>
-      <CampaignBar />
       <LandingHeader />
       <main id="contenido">
         <Hero />
         <Problems />
-        <Tour />
-        <Features />
+        <Benefits />
+        <DemoSection />
+        <Trust />
+        <Process />
         <Pricing />
         <Faq />
         <FinalCta />
       </main>
       <LandingFooter />
       {whatsAppHref("barra") && (
-        <StickyCta
-          price={
-            <>
-              <span className="block text-base font-extrabold text-white">{formatPrecio(OFFER.precioInicial)}</span>
-              <span className="block text-[11px] text-carbon-400">para empezar</span>
-            </>
-          }
-        >
-          <WhatsAppCta context="barra" label="Pedir demo" className="w-full" />
+        <StickyCta>
+          <WhatsAppCta context="barra" label="Pedir demo" className="min-h-12 w-full" />
         </StickyCta>
       )}
       <MetaPixel />

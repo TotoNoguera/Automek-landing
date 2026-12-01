@@ -17,8 +17,8 @@ const ctaBase =
   "group/cta inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition duration-200 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-carbon-950";
 
 const ctaSizes = {
-  sm: "h-9 px-3.5 text-sm",
-  lg: "min-h-12 px-6 py-3 text-[15px]",
+  sm: "min-h-11 whitespace-nowrap px-3.5 text-sm sm:min-h-10",
+  lg: "min-h-[52px] px-6 py-3 text-base",
 };
 
 export const secondaryLink = cn(ctaBase, ctaSizes.lg, "border border-carbon-600 text-carbon-100 hover:bg-carbon-800");
@@ -29,14 +29,17 @@ export const secondaryLink = cn(ctaBase, ctaSizes.lg, "border border-carbon-600 
  */
 export function WhatsAppCta({
   context,
-  label = "Solicitar demostración",
+  label = "Pedir una demostración",
   size = "lg",
+  compacto = false,
   fallback = { href: "#precio", label: "Ver el precio" },
   className,
 }: {
   context: WhatsAppContext;
   label?: string;
   size?: keyof typeof ctaSizes;
+  /** Sin íconos en pantallas angostas */
+  compacto?: boolean;
   fallback?: { href: string; label: string } | null;
   className?: string;
 }) {
@@ -51,9 +54,12 @@ export function WhatsAppCta({
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" data-whatsapp={context} className={classes}>
-        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <MessageCircle className={cn("h-[18px] w-[18px] shrink-0", compacto && "max-sm:hidden")} aria-hidden="true" />
         {label}
-        <ArrowRight className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover/cta:translate-x-1" aria-hidden="true" />
+        <ArrowRight
+          className={cn("h-4 w-4 shrink-0 transition-transform motion-safe:group-hover/cta:translate-x-1", compacto && "max-sm:hidden")}
+          aria-hidden="true"
+        />
         <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
       </a>
     );
@@ -77,17 +83,9 @@ export function WhatsAppPending({ className }: { className?: string }) {
   );
 }
 
-export function Section({
-  id,
-  className,
-  children,
-}: {
-  id?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+export function Section({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={cn("scroll-mt-16 px-5 py-16 sm:px-8 sm:py-20 lg:py-28", className)}>
+    <section id={id} className={cn("scroll-mt-16 px-5 py-14 sm:px-8 sm:py-20 lg:py-24", className)}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );
@@ -99,16 +97,16 @@ export function SectionHeading({
   children,
   className,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children?: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-400">{eyebrow}</p>
-      <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h2>
-      {children && <p className="mt-4 text-pretty text-base leading-relaxed text-carbon-300 sm:text-lg">{children}</p>}
+      {eyebrow && <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-brand-400">{eyebrow}</p>}
+      <h2 className="text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl">{title}</h2>
+      {children && <p className="mt-4 text-pretty text-base leading-relaxed text-carbon-200 sm:text-lg">{children}</p>}
     </div>
   );
 }

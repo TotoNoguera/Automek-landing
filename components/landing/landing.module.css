@@ -2,34 +2,38 @@
    Solo CSS: sin JavaScript, y se desactivan si la persona pide menos movimiento. */
 @media (prefers-reduced-motion: no-preference) {
   .enter {
-    animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  /* El segundo elemento solo se desplaza: no se oculta, para no demorar la imagen principal */
+  /* La imagen principal solo se desplaza: no se oculta, para no demorarla */
   .float {
-    animation: lift 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .floatLate {
-    animation: lift 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: lift 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   /* Aparición al hacer scroll como mejora progresiva: sin soporte, el contenido se ve siempre */
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% entry 35%;
     }
   }
 }
 
+/* En celular, con la barra inferior a la vista, se oculta el botón de arriba para no repetirlo */
+@media (max-width: 639px) {
+  :global(html[data-barra]) .ctaSuperior {
+    visibility: hidden;
+  }
+}
+
 @keyframes enter {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes lift {
-  from { transform: translateY(28px); }
+  from { transform: translateY(24px); }
   to { transform: none; }
 }
 @keyframes rise {
-  from { opacity: 0.15; transform: translateY(28px); }
+  from { opacity: 0.35; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }

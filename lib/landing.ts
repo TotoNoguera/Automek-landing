@@ -8,18 +8,6 @@ export const OFFER = {
   abonoMensual: 154_000,
 } as const;
 
-/**
- * Comunicación estacional de fin de año. NO es una promoción: no hay descuento, beneficio extra, exclusividad ni
- * vencimiento. No mostrarla pegada a los precios ni fecharlos, para no sugerir que cambian al terminar la temporada.
- * La página es estática y no se apaga sola: para quitarla, poner activa en false y volver a desplegar.
- */
-export const CAMPANIA = {
-  activa: true,
-  nombre: "Campaña de cierre de año",
-  etiqueta: "Cierre de año 2026",
-  lema: "Prepará tu taller para 2027",
-};
-
 /** $260.000 (sin centavos: son precios de lista redondos). */
 export function formatPrecio(value: number): string {
   return `$${value.toLocaleString("es-AR", { maximumFractionDigits: 0 })}`;
@@ -81,9 +69,8 @@ export function parsePixelId(id: string | undefined, enabled: string | undefined
 export const META_PIXEL_ID = parsePixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID, process.env.NEXT_PUBLIC_META_PIXEL_ENABLED);
 
 export const NAV_LINKS = [
-  { href: "#problemas", label: "Problemas" },
   { href: "#demo", label: "Cómo funciona" },
-  { href: "#funciones", label: "Funciones" },
+  { href: "#quien", label: "Quién está detrás" },
   { href: "#precio", label: "Precio" },
   { href: "#preguntas", label: "Preguntas" },
 ] as const;

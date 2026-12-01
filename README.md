@@ -2,7 +2,9 @@
 
 Landing de AUTOMEK y página de privacidad. Es un proyecto **separado del sistema**: no tiene base de datos, autenticación ni secretos.
 
-- Precios, WhatsApp, direcciones y campaña: `lib/landing.ts`.
+- Precios, WhatsApp y direcciones: `lib/landing.ts`.
+- Datos comerciales sin confirmar (demo, implementación, soporte, condiciones, videos, testimonios): `lib/contenido.ts`. Lo que está vacío no se muestra.
+- Vista previa local: `npm run build` y `npm run preview` (http://localhost:4200).
 - Variables: `.env.example`.
 - Las capturas son del sistema con datos ficticios. Si cambia una pantalla del sistema, hay que revisar sus textos y capturas.
 

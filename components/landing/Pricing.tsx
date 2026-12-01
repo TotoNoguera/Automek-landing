@@ -1,67 +1,87 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { PENDIENTES, condicionesConDetalle } from "@/lib/contenido";
 import { OFFER, formatPrecio } from "@/lib/landing";
-import { Section, SectionHeading, WhatsAppCta, WhatsAppPending } from "./primitives";
+import { WhatsAppCta, WhatsAppPending } from "./primitives";
 
-const INCLUIDO = [
-  { titulo: "Implementación y puesta en marcha", texto: "Dejamos AUTOMEK listo para que tu taller empiece a usarlo." },
-  { titulo: "Primer mes de uso", texto: "Ya está dentro del pago inicial." },
-  { titulo: "Capacitación", texto: "Para que sepas cómo trabajar con el sistema." },
-  { titulo: "Soporte", texto: "Sin un cargo aparte." },
-];
-
-export function Pricing() {
+function Incluye({ items }: { items: Array<{ texto: string; detalle?: string | null }> }) {
   return (
-    <Section id="precio" className="relative overflow-hidden border-t border-carbon-700/70 bg-carbon-900">
-      <SectionHeading eyebrow="Precio" title="Sabés cuánto pagás para empezar y cuánto después" className="mx-auto text-center">
-        En pesos y con impuestos incluidos.
-      </SectionHeading>
-
-      <div className="mx-auto mt-10 max-w-5xl sm:mt-14 lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-stretch">
-        {/* 1. Pago inicial */}
-        <div className="relative rounded-3xl border border-brand-500/60 bg-carbon-950 p-6 shadow-[0_30px_90px_-35px_rgb(14_165_233/0.65)] sm:p-9 lg:z-10">
-          <p className="text-sm font-bold uppercase tracking-wide text-brand-400">Para empezar</p>
-          <p className="mt-1 text-lg font-semibold text-white">Implementación + primer mes</p>
-          <p className="mt-4 text-6xl font-extrabold tracking-[-0.04em] text-white sm:text-7xl">{formatPrecio(OFFER.precioInicial)}</p>
-          <p className="mt-2 text-carbon-200">
-            Pago inicial. <strong className="text-white">Capacitación y soporte incluidos.</strong>
+    <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5">
+      {items.map((i) => (
+        <li key={i.texto} className="flex gap-3">
+          <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" aria-hidden="true" />
+          <p className="leading-snug">
+            <span className="font-semibold text-slate-900">{i.texto}</span>
+            {i.detalle && <span className="mt-0.5 block text-[15px] text-slate-600">{i.detalle}</span>}
           </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-          <WhatsAppCta context="precio" className="mt-7 w-full" fallback={{ href: "#preguntas", label: "Ver preguntas frecuentes" }} />
-          <WhatsAppPending className="mt-3" />
-
-          <ul className="mt-7 space-y-4 border-t border-carbon-700 pt-6">
-            {INCLUIDO.map((item) => (
-              <li key={item.titulo} className="flex gap-3">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-400">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <p className="text-[15px] leading-snug">
-                  <span className="block font-semibold text-white">{item.titulo}</span>
-                  <span className="text-carbon-300">{item.texto}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
+/* Sección clara: el precio se lee distinto del resto. Sin tachados, "desde", importes por día ni descuentos. */
+export function Pricing() {
+  const condiciones = condicionesConDetalle(PENDIENTES.condiciones);
+  return (
+    <section id="precio" className="scroll-mt-16 bg-slate-100 px-5 py-14 text-slate-700 sm:px-8 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-brand-700">Precio</p>
+          <h2 className="mt-3 text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-4xl">
+            Un pago para empezar. Un abono para seguir
+          </h2>
+          <p className="mt-3 text-lg">En pesos, con impuestos incluidos.</p>
         </div>
 
-        {/* 2. Abono: visualmente es "lo que sigue" */}
-        <div className="mx-3 rounded-b-3xl border border-t-0 border-carbon-600 bg-carbon-850 p-6 sm:p-9 lg:mx-0 lg:my-8 lg:flex lg:flex-col lg:justify-center lg:rounded-b-none lg:rounded-r-3xl lg:border-l-0 lg:border-t lg:pl-12">
-          <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-carbon-300">
-            <ArrowRight className="h-4 w-4 rotate-90 text-brand-400 lg:rotate-0" aria-hidden="true" />
-            Desde el segundo mes
-          </p>
-          <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-5xl font-extrabold tracking-[-0.03em] text-white">{formatPrecio(OFFER.abonoMensual)}</span>
-            <span className="text-lg font-medium text-carbon-300">por mes</span>
-          </p>
-          <p className="mt-3 leading-relaxed text-carbon-300">
-            Es el abono mensual. El primer mes no se suma: ya lo cubre el pago inicial.
-          </p>
-          <p className="mt-6 border-t border-carbon-700 pt-5 text-sm text-carbon-200">
-            Precios finales, con impuestos incluidos.
-          </p>
+        <ol className="mt-10 grid gap-4 md:grid-cols-2 md:items-stretch">
+          <li className="rounded-3xl border-2 border-brand-700 bg-white p-6 shadow-[0_24px_60px_-30px_rgb(3_105_161/0.45)] sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wide text-brand-700">1. Para empezar</p>
+            <p className="mt-3 text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-slate-950 sm:text-6xl">
+              {formatPrecio(OFFER.precioInicial)}
+            </p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">Implementación + primer mes</p>
+            <Incluye
+              items={[
+                { texto: "Implementación y puesta en marcha", detalle: PENDIENTES.implementacion },
+                { texto: "Primer mes de uso" },
+                { texto: "Capacitación incluida", detalle: PENDIENTES.capacitacion },
+                { texto: "Soporte incluido", detalle: PENDIENTES.soporte },
+              ]}
+            />
+          </li>
+          <li className="rounded-3xl border border-slate-300 bg-white p-6 sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wide text-slate-600">2. Desde el segundo mes</p>
+            <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
+              <span className="text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-slate-950 sm:text-6xl">
+                {formatPrecio(OFFER.abonoMensual)}
+              </span>
+              <span className="text-lg font-semibold text-slate-700">por mes</span>
+            </p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">Abono mensual</p>
+            <p className="mt-3 leading-relaxed">El primer mes ya está dentro del pago inicial.</p>
+            <Incluye items={[{ texto: "Soporte sin cargo aparte" }]} />
+          </li>
+        </ol>
+
+        {condiciones.length > 0 && (
+          <div className="mt-4 rounded-3xl border border-slate-300 bg-white p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-slate-950">Antes de decidir</h3>
+            <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+              {condiciones.map((c) => (
+                <div key={c.nombre}>
+                  <dt className="font-semibold text-slate-900">{c.nombre}</dt>
+                  <dd className="text-[15px] text-slate-600">{c.detalle}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        <div className="mt-8 flex flex-col items-center">
+          <WhatsAppCta context="precio" className="w-full sm:w-auto sm:px-10" fallback={{ href: "#preguntas", label: "Ver preguntas frecuentes" }} />
+          <WhatsAppPending className="mt-3" />
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** Zonas donde la barra sobra: el comienzo (ya tiene su botón), el precio, el cierre y el pie. */
-const OCULTAR_EN = ["inicio", "precio", "contacto", "pie"];
+/** Zonas donde la barra sobra: ya hay un botón de contacto a la vista. */
+const OCULTAR_EN = ["inicio", "demo-cta", "precio", "contacto", "pie"];
 
 /**
  * Barra de contacto al alcance del pulgar, solo en celular. El botón llega como `children`
- * para reutilizar el mismo WhatsAppCta que el resto de la página.
+ * para reutilizar el mismo WhatsAppCta que el resto de la página. Mientras está visible,
+ * el botón de la barra superior se oculta para no mostrar dos iguales.
  */
-export function StickyCta({ price, children }: { price: React.ReactNode; children: React.ReactNode }) {
+export function StickyCta({ children }: { children: React.ReactNode }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -23,7 +24,8 @@ export function StickyCta({ price, children }: { price: React.ReactNode; childre
         }
         setVisible(enPantalla.size === 0);
       },
-      { rootMargin: "-64px 0px -20% 0px" }
+      // 66 y no 64: al saltar a una sección, la anterior termina justo en 64 px y ese roce no debe contar
+      { rootMargin: "-66px 0px -12% 0px" }
     );
     for (const id of OCULTAR_EN) {
       const el = document.getElementById(id);
@@ -31,6 +33,11 @@ export function StickyCta({ price, children }: { price: React.ReactNode; childre
     }
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-barra", visible);
+    return () => document.documentElement.removeAttribute("data-barra");
+  }, [visible]);
 
   return (
     <div
@@ -42,7 +49,11 @@ export function StickyCta({ price, children }: { price: React.ReactNode; childre
       )}
     >
       <div className="flex items-center gap-3">
-        <div className="min-w-0 shrink-0 leading-tight">{price}</div>
+        <p className="shrink-0 text-[13px] font-medium leading-tight text-carbon-200">
+          Conocé AUTOMEK
+          <br />
+          en una demo
+        </p>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
     </div>
