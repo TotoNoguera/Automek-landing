@@ -11,8 +11,9 @@ import { Brand } from "@/components/landing/primitives";
 //  AUTOMEK es el nombre comercial. El contacto usa WhatsApp Business.
 //  Por parte de AUTOMEK, solo el titular tiene acceso a las conversaciones (no dice nada sobre proveedores ni servicios).
 //  El titular no pasa los datos de esos contactos a otros registros: están en los chats de WhatsApp Business.
+//  NO publicado: la versión aprobada (B, 01/12/2026) omite esa afirmación hasta confirmar las copias de seguridad.
 // PENDIENTE (referencia: art. 6 de la Ley 25.326):
-//  [copias] si WhatsApp Business hace copias de seguridad de los chats y dónde. Si las hay, revisar la frase publicada.
+//  [copias] si WhatsApp Business hace copias de seguridad de los chats y dónde.
 //  [domicilio] domicilio del responsable. La localidad publicada no lo reemplaza. No completar sin que lo proporcione.
 //  [finalidad] otros usos de los datos, además de consultas, demostraciones y contratación.
 //  [servicios] otros destinatarios, integraciones o sincronizaciones. Solo está confirmado WhatsApp Business: no suponer otros.
@@ -53,8 +54,8 @@ export default function PrivacidadPage() {
               Al tocar un botón de contacto se abre WhatsApp con un mensaje sugerido, que podés cambiar antes de enviarlo.
               AUTOMEK usa WhatsApp Business para este contacto. Si enviás el mensaje, se reciben tu número y lo que escribas.
               Este canal se usa para atender consultas y coordinar demostraciones y contrataciones de AUTOMEK. Por parte de
-              AUTOMEK, solo su titular tiene acceso a las conversaciones. AUTOMEK no pasa esos datos a otros registros: quedan
-              en los chats de WhatsApp Business. WhatsApp trata esos datos según sus propias políticas.
+              AUTOMEK, solo su titular tiene acceso a las conversaciones. WhatsApp trata
+              esos datos según sus propias políticas.
             </p>
           </section>
         )}
