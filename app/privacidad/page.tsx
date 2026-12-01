@@ -9,10 +9,10 @@ import { Brand } from "@/components/landing/primitives";
 // cargan dentro del sistema. No completar nada sin datos confirmados por el responsable. Requiere revisión profesional.
 // CONFIRMADO por el titular (30/11/2026): Tomás Noguera, persona física, La Plata, Buenos Aires, Argentina.
 //  AUTOMEK es el nombre comercial. El contacto usa WhatsApp Business.
+//  Por parte de AUTOMEK, solo el titular tiene acceso a las conversaciones (no dice nada sobre proveedores ni servicios).
 // PENDIENTE (referencia: art. 6 de la Ley 25.326):
 //  [domicilio] domicilio del responsable. La localidad publicada no lo reemplaza. No completar sin que lo proporcione.
 //  [finalidad] otros usos de los datos, además de consultas, demostraciones y contratación.
-//  [accesos] quién tiene acceso a las conversaciones.
 //  [servicios] otros destinatarios, integraciones o sincronizaciones. Solo está confirmado WhatsApp Business: no suponer otros.
 //  [registro] qué datos se almacenan y dónde, y si existe un archivo o base de datos.
 //  [entrega] si dar los datos es opcional u obligatorio, y consecuencias de no darlos o de que sean inexactos.
@@ -50,8 +50,8 @@ export default function PrivacidadPage() {
             <p className="mt-1">
               Al tocar un botón de contacto se abre WhatsApp con un mensaje sugerido, que podés cambiar antes de enviarlo.
               AUTOMEK usa WhatsApp Business para este contacto. Si enviás el mensaje, se reciben tu número y lo que escribas.
-              Este canal se usa para atender consultas y coordinar demostraciones y contrataciones de AUTOMEK. WhatsApp trata
-              esos datos según sus propias políticas.
+              Este canal se usa para atender consultas y coordinar demostraciones y contrataciones de AUTOMEK. Por parte de
+              AUTOMEK, solo su titular tiene acceso a las conversaciones. WhatsApp trata esos datos según sus propias políticas.
             </p>
           </section>
         )}
