@@ -9,7 +9,7 @@ import presupuesto from "@/public/landing/v2-presupuesto-orden.webp";
 import orden from "@/public/landing/v2-orden.webp";
 import historial from "@/public/landing/v2-historial.webp";
 import pagos from "@/public/landing/v2-orden-pagos.webp";
-import caja from "@/public/landing/caja-movil.webp";
+import caja from "@/public/landing/v2-caja-saldo.webp";
 import stock from "@/public/landing/v2-stock-bajo.webp";
 import { cn } from "@/lib/utils";
 import { Shot } from "./Shot";
@@ -64,11 +64,11 @@ const PARADAS: Parada[] = [
     corto: "Cobros y Caja",
     titulo: "Qué entró, qué salió y qué falta cobrar",
     texto:
-      "Cada orden muestra total, pagado y pendiente. En Caja ves ingresos, egresos y resultado, y el administrador la cierra cuando lo necesita. El recordatorio de pago queda redactado: lo enviás vos.",
-    mirar: ["El saldo pendiente", "El resultado de la Caja"],
+      "Cada orden muestra total, pagado y pendiente. En Caja ves el saldo, los ingresos, los egresos y el historial de movimientos, y el administrador la cierra cuando lo necesita. El recordatorio de pago queda redactado: lo enviás vos.",
+    mirar: ["Lo que falta cobrar", "El saldo y el resultado de la Caja"],
     capturas: [
       { img: pagos, titulo: "Pagos de una orden", alt: "Pagos de una orden: total, seña abonada y saldo pendiente" },
-      { img: caja, titulo: "Caja", alt: "Caja con ingresos, egresos y resultado desde el último cierre, y botones para registrar un ingreso, un gasto o cerrar" },
+      { img: caja, titulo: "Caja", alt: "Caja con el saldo actual y, sin cerrar desde el último cierre, los ingresos, los egresos, el resultado y el botón Cerrar Caja" },
     ],
   },
   {
