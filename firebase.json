@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "automek",
     "public": "out",
     "ignore": ["firebase.json", "**/.*"],
     "cleanUrls": true,
