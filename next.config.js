@@ -1,7 +1,9 @@
-/** @type {import('next').NextConfig} */
+/** @type {import("next").NextConfig} */
+// Sitio estático (Firebase Hosting): se genera la carpeta out/. Sin servidor no hay optimización de imágenes al vuelo.
 const nextConfig = {
   reactStrictMode: true,
-  poweredByHeader: false,
+  output: "export",
+  images: { unoptimized: true },
 };
 
 module.exports = nextConfig;
