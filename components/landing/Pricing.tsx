@@ -24,7 +24,7 @@ function Incluye({ items }: { items: Array<{ texto: string; detalle?: string | n
 export function Pricing() {
   const condiciones = condicionesConDetalle(PENDIENTES.condiciones);
   return (
-    <section id="precio" className="scroll-mt-16 bg-slate-100 px-5 py-12 text-slate-700 sm:px-8 sm:py-20 lg:py-28">
+    <section id="precio" className="scroll-mt-16 bg-paper px-5 py-12 text-slate-700 sm:px-8 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-5xl">
         <div className="max-w-2xl">
           <h2 className={cn(titulo2, "text-slate-950")}>El precio, antes de hablar con nadie</h2>

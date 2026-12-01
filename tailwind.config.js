@@ -30,6 +30,7 @@ module.exports = {
           800: "#075985",
           glow: "#22d3ee",
         },
+        paper: { DEFAULT: "#f4f1ea", 2: "#ebe7dd" },
         amber: {
           400: "#fbbf24",
           500: "#f59e0b",

@@ -41,8 +41,8 @@ export function parseWhatsAppNumber(raw: string | undefined): string | null {
 export const WHATSAPP_NUMBER = parseWhatsAppNumber(process.env.NEXT_PUBLIC_AUTOMEK_WHATSAPP);
 
 export const WHATSAPP_MESSAGES = {
-  header: "Hola, vi la web de AUTOMEK y quiero solicitar una demostración para mi taller.",
-  hero: "Hola, quiero solicitar una demostración de AUTOMEK para mi taller.",
+  header: "Hola, quiero conocer AUTOMEK y solicitar una demostración para mi taller.",
+  hero: "Hola, quiero conocer AUTOMEK y solicitar una demostración para mi taller.",
   precio: `Hola, vi la propuesta de AUTOMEK (implementación + primer mes ${formatPrecio(OFFER.precioInicial)} y desde el segundo mes ${formatPrecio(OFFER.abonoMensual)} por mes). Quiero solicitar una demostración.`,
   preguntas: "Hola, tengo una consulta sobre AUTOMEK para mi taller.",
   recorrido: "Hola, vi cómo funciona AUTOMEK y quiero verlo con el trabajo de mi taller. ¿Coordinamos una demostración?",

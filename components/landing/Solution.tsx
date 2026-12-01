@@ -1,46 +1,65 @@
 import { cn } from "@/lib/utils";
-import { Section, SectionHeading } from "./primitives";
+import { Etiqueta, Section, SectionHeading, type Eje } from "./primitives";
 import styles from "./landing.module.css";
 
-/** Cómo se conecta el trabajo dentro del sistema. Cada paso está verificado contra el sistema real. */
-const PASOS = [
-  { nombre: "Turno", texto: "Queda en la agenda con el cliente y el auto. Si dejan una seña, la cargás ahí y entra en Caja." },
-  { nombre: "Presupuesto", texto: "Se guarda como pendiente, aprobado o rechazado, para imprimirlo o guardarlo en PDF." },
-  { nombre: "Orden", texto: "El aprobado se convierte en orden. En proceso, descuenta del stock los repuestos vinculados." },
-  { nombre: "Cobro", texto: "La seña ya figura descontada. Registrás el pago, entra en Caja y ves cuánto falta." },
-  { nombre: "Próxima visita", texto: "En el historial del auto están sus órdenes, kilometraje, presupuestos y turnos." },
+/** Cada fila es una pregunta de todos los días, cómo se resuelve hoy y cómo se resuelve con el sistema. Todo verificado contra el sistema real. */
+const CAMBIOS: Array<{ eje: Eje; pregunta: string; antes: string; ahora: string }> = [
+  { eje: "plata", pregunta: "¿Cuánto quedó?", antes: "Sumar a mano.", ahora: "La Caja muestra el saldo, lo que entró y lo que salió." },
+  {
+    eje: "plata",
+    pregunta: "¿Quién me debe?",
+    antes: "Un renglón perdido en un cuaderno.",
+    ahora: "Cada orden muestra total, pagado y pendiente. Deudas los junta.",
+  },
+  { eje: "tiempo", pregunta: "¿Dónde estaba ese dato?", antes: "Buscar entre papeles y chats.", ahora: "Un buscador por cliente, patente u orden." },
+  {
+    eje: "tiempo",
+    pregunta: "¿Qué se le hizo a este auto?",
+    antes: "Acordarte, o ir a revisar el cuaderno.",
+    ahora: "El historial del vehículo, con cada orden y su kilometraje.",
+  },
+  {
+    eje: "tranquilidad",
+    pregunta: "¿Qué tengo pendiente?",
+    antes: "Todo en la memoria.",
+    ahora: "El inicio marca turnos sin confirmar, órdenes demoradas y stock bajo.",
+  },
 ];
 
 export function Solution() {
   return (
-    <Section id="solucion" className="border-y border-carbon-700/70 bg-carbon-900">
-      <SectionHeading title="Lo cargás una vez y acompaña al auto">
-        AUTOMEK une cada paso del trabajo. Lo que anotás en el turno o en el presupuesto sigue estando cuando cobrás y cuando
-        el auto vuelve.
+    <Section id="solucion" tono="oscuro" className="border-y border-white/5 bg-carbon-900">
+      <SectionHeading title="Lo que estaba en tu cabeza, a la vista.">
+        AUTOMEK junta en un solo lugar lo que hoy está repartido entre papeles, mensajes y tu memoria.
       </SectionHeading>
 
-      {/* Un mismo hilo: vertical en celular, horizontal en escritorio */}
-      <ol className="mt-10 lg:mt-16 lg:grid lg:grid-cols-5">
-        {PASOS.map((p, i) => (
-          <li
-            key={p.nombre}
-            className={cn(
-              "relative border-l border-brand-500/40 pb-5 pl-6 sm:pb-7 last:border-transparent last:pb-0 lg:border-l-0 lg:border-t lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-7 lg:last:border-brand-500/40",
-              styles.reveal
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute -left-[6px] top-1.5 h-[11px] w-[11px] rounded-full border-2 border-brand-400 bg-carbon-900 lg:-top-[6px] lg:left-0"
-            />
-            <h3 className="titular text-xl text-white">
-              <span className="sr-only">Paso {i + 1}: </span>
-              {p.nombre}
-            </h3>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-carbon-200">{p.texto}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="mt-10 lg:mt-14">
+        {/* Encabezados de columna: solo en escritorio */}
+        <div aria-hidden="true" className="hidden gap-8 border-b border-white/15 pb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-carbon-400 lg:grid lg:grid-cols-[1.05fr_1fr_1.4fr]">
+          <span>La pregunta</span>
+          <span>Hoy</span>
+          <span className="text-brand-400">Con AUTOMEK</span>
+        </div>
+
+        <ol>
+          {CAMBIOS.map((c) => (
+            <li key={c.pregunta} className={cn("border-b border-white/10 py-6 lg:grid lg:grid-cols-[1.05fr_1fr_1.4fr] lg:gap-8 lg:py-8", styles.reveal)}>
+              <div>
+                <Etiqueta eje={c.eje} />
+                <h3 className="titular mt-1.5 text-[1.35rem] leading-tight text-white sm:text-2xl">{c.pregunta}</h3>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-carbon-300 lg:mt-1 lg:text-base">
+                <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-carbon-400 lg:hidden">Hoy</span>
+                {c.antes}
+              </p>
+              <p className="mt-3 border-l-2 border-brand-400 pl-4 text-[17px] leading-snug text-white lg:mt-1 lg:text-lg">
+                <span className="mb-0.5 block text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-400 lg:hidden">Con AUTOMEK</span>
+                {c.ahora}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

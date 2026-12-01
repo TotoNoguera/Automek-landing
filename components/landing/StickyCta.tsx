@@ -49,7 +49,7 @@ export function StickyCta({ children }: { children: React.ReactNode }) {
       )}
     >
       <div className="flex items-center gap-3">
-        <p className="shrink-0 text-[13px] font-medium leading-tight text-carbon-200">
+        <p className="shrink-0 text-[13px] font-medium leading-tight text-carbon-200 max-[359px]:hidden">
           Conocé AUTOMEK
           <br />
           en una demo

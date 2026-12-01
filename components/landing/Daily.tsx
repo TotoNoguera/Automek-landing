@@ -1,47 +1,57 @@
 import celular from "@/public/landing/v3-inicio-celular.webp";
-import { cn } from "@/lib/utils";
-import { Section, titulo2 } from "./primitives";
+import { Section, SectionHeading } from "./primitives";
+
+/** Las áreas de gestión, con una línea de beneficio cada una. Todo verificado contra el sistema real. */
+const AREAS = [
+  { nombre: "Clientes y vehículos", texto: "Cada cliente con sus autos, y cada auto con su historial." },
+  { nombre: "Presupuestos y órdenes", texto: "Del precio aprobado al trabajo terminado: estados, diagnóstico, kilometraje y pagos." },
+  { nombre: "Agenda y turnos", texto: "Por mes o por semana, con la seña registrada desde el turno." },
+  { nombre: "Caja y cobros", texto: "Ingresos, egresos, señas, pagos parciales y saldos pendientes." },
+  { nombre: "Stock y repuestos", texto: "Costo, precio y margen por producto, con mínimo y aviso en el inicio." },
+  { nombre: "Reportes y consultas", texto: "Resultados del taller, costos, objetivos y registro de actividad." },
+];
 
 const USOS = [
-  { titulo: "No instalás nada", texto: "Entrás desde el navegador, en la computadora o en el celular, con tu usuario y conexión a internet." },
-  { titulo: "Buscás como te lo preguntan", texto: "Un solo buscador para encontrar por cliente, teléfono, patente, vehículo u orden." },
-  { titulo: "Los mensajes ya vienen escritos", texto: "Confirmación de turno, auto listo y recordatorio de pago. Los revisás y los mandás desde tu WhatsApp." },
-  { titulo: "Lo de siempre, a mano", texto: "Desde el inicio cargás un cliente, un vehículo, un presupuesto o una orden." },
+  "Desde el navegador, en la compu o en el celular. Sin instalar nada.",
+  "Un solo buscador: cliente, teléfono, patente, vehículo u orden.",
+  "Los mensajes ya vienen escritos: los revisás y los mandás desde tu WhatsApp.",
 ];
 
 export function Daily() {
   return (
-    <Section id="uso">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-center lg:gap-20">
+    <Section id="uso" tono="claro">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:items-center lg:gap-20">
         <div>
-          <h2 className={cn(titulo2, "max-w-xl text-white")}>Para el ritmo de un día de taller</h2>
-          <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-carbon-200 sm:text-lg">
-            Entre un auto, un llamado y un repuesto que hay que ir a buscar, lo que anotás tiene que estar a mano.
-          </p>
-          <dl className="mt-8 grid gap-x-10 sm:grid-cols-2">
-            {USOS.map((u) => (
-              <div key={u.titulo} className="border-t border-carbon-600/70 py-4 sm:py-5">
-                <dt className="titular text-lg text-white">{u.titulo}</dt>
-                <dd className="mt-1.5 text-[15px] leading-relaxed text-carbon-200">{u.texto}</dd>
+          <SectionHeading tono="claro" title="Un solo lugar para todo el taller.">
+            Lo que hoy está en cuadernos, chats y planillas, en un sistema pensado para talleres mecánicos.
+          </SectionHeading>
+
+          <dl className="mt-8 border-t border-carbon-950/15 lg:mt-10">
+            {AREAS.map((a) => (
+              <div key={a.nombre} className="grid gap-1 border-b border-carbon-950/15 py-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] sm:gap-8 sm:py-5">
+                <dt className="titular text-lg text-carbon-950">{a.nombre}</dt>
+                <dd className="text-[15px] leading-relaxed text-slate-700 sm:text-base">{a.texto}</dd>
               </div>
             ))}
           </dl>
+
+          <ul className="mt-6 space-y-2 text-[15px] leading-relaxed text-slate-700">
+            {USOS.map((u) => (
+              <li key={u} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
+                {u}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* En celular no se repite: la persona ya está mirando la página desde uno */}
         <figure className="mx-auto hidden w-[280px] lg:block">
-          <div className="overflow-hidden rounded-[2.25rem] border border-white/15 bg-carbon-950 p-2.5 shadow-[0_50px_90px_-50px_rgb(14_165_233/0.65)]">
+          <div className="overflow-hidden rounded-[2.25rem] border border-carbon-950/20 bg-carbon-950 p-2.5 shadow-[0_50px_90px_-45px_rgb(8_9_11/0.7)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={celular.src}
-              width={celular.width}
-              height={celular.height}
-              alt="El inicio de AUTOMEK visto en un celular"
-              loading="lazy"
-              className="h-auto w-full rounded-[1.75rem]"
-            />
+            <img src={celular.src} width={celular.width} height={celular.height} alt="El inicio de AUTOMEK visto en un celular" loading="lazy" className="h-auto w-full rounded-[1.75rem]" />
           </div>
-          <figcaption className="mt-3 text-center text-[13px] text-carbon-300">El inicio, desde el celular.</figcaption>
+          <figcaption className="mt-3 text-center text-[13px] text-slate-600">El inicio, desde el celular.</figcaption>
         </figure>
       </div>
     </Section>

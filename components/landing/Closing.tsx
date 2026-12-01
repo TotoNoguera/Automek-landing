@@ -5,19 +5,18 @@ import { Brand, Section, WhatsAppCta, WhatsAppPending } from "./primitives";
 
 export function FinalCta() {
   return (
-    <Section id="contacto" className="border-t border-brand-500/40 bg-[linear-gradient(180deg,#0b1a26_0%,#08090b_100%)]">
+    <Section id="contacto" tono="marca" className="border-t border-white/10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-        <h2 className="titular text-[2.1rem] font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem]">
-          Traé a la demo ese caso que hoy te complica
+        <h2 className="titular text-[2.2rem] font-extrabold leading-[1.06] text-white sm:text-5xl lg:text-[3.6rem]">
+          Traé a la demo el caso que hoy te complica.
         </h2>
         <div>
-          <p className="text-pretty text-lg leading-relaxed text-carbon-100">
-            Un saldo que no cierra, un auto que vuelve o los presupuestos sin ordenar. Contá cómo lo manejás hoy y miralo en
-            AUTOMEK.
+          <p className="text-pretty text-lg leading-relaxed text-sky-50">
+            Un saldo que no cierra, un auto que vuelve o presupuestos sin ordenar. Contá cómo lo manejás hoy y miralo en AUTOMEK.
           </p>
-          <WhatsAppCta context="final" className="mt-6 w-full sm:w-auto sm:px-9" />
-          <WhatsAppPending className="mt-3" />
-          <p className="mt-3 text-sm text-carbon-300">Se abre WhatsApp. El mensaje no se envía hasta que vos lo mandes.</p>
+          <WhatsAppCta context="final" variante="blanco" className="mt-6 w-full sm:w-auto sm:px-9" />
+          <WhatsAppPending className="mt-3 text-sky-100" />
+          <p className="mt-3 text-sm text-sky-100">Se abre WhatsApp. El mensaje no se envía hasta que vos lo mandes.</p>
         </div>
       </div>
     </Section>

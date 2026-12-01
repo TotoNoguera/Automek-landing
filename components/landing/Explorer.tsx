@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { StaticImageData } from "next/image";
 import escInicio from "@/public/landing/esc-inicio.webp";
 import escAgenda from "@/public/landing/esc-agenda.webp";
@@ -17,11 +17,13 @@ import stock from "@/public/landing/v3-stock-bajo.webp";
 import celular from "@/public/landing/v3-inicio-celular.webp";
 import { cn } from "@/lib/utils";
 import { Pantalla } from "./Pantalla";
+import { Etiqueta, type Eje } from "./primitives";
 
 type Vista = {
   id: string;
   corto: string;
-  titulo: string;
+  eje: Eje;
+  pregunta: string;
   texto: string;
   puntos: string[];
   movil: StaticImageData;
@@ -29,22 +31,25 @@ type Vista = {
   alt: string;
 };
 
+/** Cada captura responde una pregunta que hoy el dueño contesta de memoria. Los ids de las vistas son anclas de la medición: no cambiarlos. */
 const VISTAS: Vista[] = [
   {
     id: "inicio",
-    corto: "Inicio",
-    titulo: "Abrís y sabés por dónde empezar",
-    texto: "Arriba de todo, lo que no puede esperar. Debajo, los turnos del día y los autos que están en el taller.",
-    puntos: ["Órdenes demoradas y autos listos", "Plata pendiente de cobro", "Turnos sin confirmar y stock bajo"],
+    corto: "Mi día",
+    eje: "tranquilidad",
+    pregunta: "¿Qué tengo para hoy?",
+    texto: "Al abrirlo ves lo que no puede esperar: turnos sin confirmar, órdenes demoradas, plata pendiente de cobro y stock bajo.",
+    puntos: ["Autos listos para entregar", "Órdenes demoradas", "Plata pendiente de cobro"],
     movil: celular,
     escritorio: escInicio,
     alt: "Inicio de AUTOMEK con los avisos del día, cuántos turnos hay hoy, autos en el taller y listos para entregar",
   },
   {
     id: "agenda",
-    corto: "Agenda",
-    titulo: "Quién viene y quién falta confirmar",
-    texto: "Los turnos por mes o por semana. Para confirmar, el mensaje de WhatsApp ya está escrito: lo revisás y lo enviás.",
+    corto: "Turnos",
+    eje: "tiempo",
+    pregunta: "¿Quién viene y quién falta confirmar?",
+    texto: "Los turnos por mes o por semana, con el estado de cada uno. El mensaje para confirmar queda escrito: lo revisás y lo enviás vos.",
     puntos: ["Estado de cada turno", "Seña registrada desde el turno", "Confirmación redactada"],
     movil: turnos,
     escritorio: escAgenda,
@@ -53,9 +58,10 @@ const VISTAS: Vista[] = [
   {
     id: "presupuestos",
     corto: "Presupuestos",
-    titulo: "El precio que pasaste queda guardado",
-    texto: "Cada presupuesto con su cliente, auto, detalle y estado. Filtrás los pendientes para ver cuáles siguen sin respuesta.",
-    puntos: ["Pendiente, aprobado o rechazado", "Para imprimir o guardar en PDF", "El aprobado se convierte en orden"],
+    eje: "plata",
+    pregunta: "¿Qué precio le pasé a cada uno?",
+    texto: "Cada presupuesto queda guardado con su cliente, su auto y su estado. Filtrás los pendientes para ver cuáles siguen sin respuesta.",
+    puntos: ["Pendiente, aprobado o rechazado", "Se imprime o se guarda en PDF", "El aprobado se convierte en orden"],
     movil: presupuesto,
     escritorio: escPresupuestos,
     alt: "Presupuestos de AUTOMEK con cliente, vehículo, importe y estado",
@@ -63,8 +69,9 @@ const VISTAS: Vista[] = [
   {
     id: "ordenes",
     corto: "Órdenes",
-    titulo: "En qué está cada trabajo",
-    texto: "Todas las órdenes con su estado. Dentro de cada una: motivo, diagnóstico, kilometraje, trabajos y pagos.",
+    eje: "tranquilidad",
+    pregunta: "¿En qué está cada trabajo?",
+    texto: "Todas las órdenes con su estado. Adentro: motivo, diagnóstico, kilometraje, trabajos y pagos.",
     puntos: ["De aprobada a entregada", "Búsqueda por cliente o patente", "Aviso de auto listo redactado"],
     movil: orden,
     escritorio: escOrdenes,
@@ -73,8 +80,9 @@ const VISTAS: Vista[] = [
   {
     id: "clientes",
     corto: "Clientes y autos",
-    titulo: "Cuando el auto vuelve, no arrancás de cero",
-    texto: "Cada cliente con sus vehículos. Abrís el historial por patente y ves lo que se le hizo y cuándo.",
+    eje: "tiempo",
+    pregunta: "¿Qué le hicimos la otra vez?",
+    texto: "Cada cliente con sus vehículos. Abrís el historial por patente y ves lo que se le hizo, cuándo y con qué kilometraje.",
     puntos: ["Trabajos y diagnóstico de cada visita", "Kilometraje registrado", "Presupuestos y turnos del auto"],
     movil: historial,
     escritorio: escHistorial,
@@ -83,7 +91,8 @@ const VISTAS: Vista[] = [
   {
     id: "stock",
     corto: "Stock",
-    titulo: "Enterate antes de quedarte sin el repuesto",
+    eje: "tranquilidad",
+    pregunta: "¿Qué repuesto me va a faltar?",
     texto: "Le ponés un mínimo a cada producto y el inicio te marca cuáles llegaron. También ves costo, precio y margen.",
     puntos: ["Mínimo por producto", "Carga de compras e historial", "Descuento desde la orden en proceso"],
     movil: stock,
@@ -127,33 +136,33 @@ export function Explorer() {
     if (destino === null) return;
     e.preventDefault();
     setActiva(destino);
-    document.getElementById(`tab-${VISTAS[destino].id}`)?.focus({ preventScroll: true });
+    document.getElementById("tab-" + VISTAS[destino].id)?.focus({ preventScroll: true });
   }
 
   return (
     <div className="mt-8 lg:mt-12">
       <div ref={barra} className="scroll-mt-20">
         {conPestanas && (
-          <div className="-mx-5 border-b border-carbon-600/70 sm:mx-0">
+          <div className="-mx-5 sm:mx-0">
             <div
               role="tablist"
               aria-label="Partes del sistema"
               onKeyDown={teclas}
-              className="relative flex gap-1 overflow-x-auto px-3 [scrollbar-width:none] sm:px-0 lg:gap-2 [&::-webkit-scrollbar]:hidden"
+              className="flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
             >
               {VISTAS.map((v, i) => (
                 <button
                   key={v.id}
-                  id={`tab-${v.id}`}
+                  id={"tab-" + v.id}
                   type="button"
                   role="tab"
                   aria-selected={activa === i}
-                  aria-controls={`panel-${v.id}`}
+                  aria-controls={"panel-" + v.id}
                   tabIndex={activa === i ? 0 : -1}
                   onClick={() => setActiva(i)}
                   className={cn(
-                    "relative min-h-12 shrink-0 whitespace-nowrap px-3 text-[15px] font-semibold transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-400 lg:flex-1",
-                    activa === i ? "text-white after:bg-brand-400" : "text-carbon-300 hover:text-white"
+                    "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+                    activa === i ? "border-carbon-950 bg-carbon-950 text-white" : "border-carbon-950/20 bg-white/50 text-slate-700 hover:border-carbon-950/50"
                   )}
                 >
                   {v.corto}
@@ -167,41 +176,42 @@ export function Explorer() {
       {VISTAS.map((v, i) => (
         <div
           key={v.id}
-          id={`panel-${v.id}`}
+          id={"panel-" + v.id}
           role={conPestanas ? "tabpanel" : undefined}
-          aria-labelledby={conPestanas ? `tab-${v.id}` : undefined}
+          aria-labelledby={conPestanas ? "tab-" + v.id : undefined}
           hidden={conPestanas && activa !== i}
           className="pt-7 lg:pt-10"
         >
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
-            <div>
-              <h3 className="titular text-[1.45rem] leading-tight text-white sm:text-[1.8rem]">{v.titulo}</h3>
-              <p className="mt-3 max-w-xl leading-relaxed text-carbon-200">{v.texto}</p>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14">
+            <div className="lg:order-1">
+              <Etiqueta eje={v.eje} tono="claro" />
+              <h3 className="titular mt-2 text-[1.65rem] leading-[1.12] text-carbon-950 sm:text-[2.1rem]">{v.pregunta}</h3>
+              <p className="mt-3 text-pretty text-[17px] leading-relaxed text-slate-700">{v.texto}</p>
+              <ul className="mt-5 space-y-2.5 text-[15px] text-slate-800 max-sm:hidden">
+                {v.puntos.map((p) => (
+                  <li key={p} className="flex items-start gap-3">
+                    <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-700" aria-hidden="true" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="self-end border-t border-carbon-600/70 text-[15px] text-carbon-100 max-sm:hidden">
-              {v.puntos.map((p) => (
-                <li key={p} className="flex items-baseline gap-3 border-b border-carbon-600/70 py-2.5">
-                  <span aria-hidden="true" className="h-px w-4 shrink-0 -translate-y-1 bg-brand-400" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          <Pantalla
-            movil={v.movil}
-            escritorio={v.escritorio}
-            titulo={v.corto}
-            alt={v.alt}
-            className="mx-auto mt-7 max-w-[420px] md:max-w-none lg:mt-10"
-            marco="md:rounded-2xl"
-          />
+            <Pantalla
+              movil={v.movil}
+              escritorio={v.escritorio}
+              titulo={v.corto}
+              alt={v.alt}
+              className="mx-auto w-full max-w-[420px] md:max-w-none lg:order-2"
+              marco="md:rounded-2xl shadow-[0_40px_80px_-40px_rgb(8_9_11/0.55)]"
+            />
+          </div>
 
           {conPestanas && i < VISTAS.length - 1 && (
             <button
               type="button"
               onClick={() => abrir(VISTAS[i + 1].id, true)}
-              className="ml-auto mt-4 flex min-h-11 items-center gap-2 rounded-md px-1 text-[15px] font-semibold text-brand-400 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+              className="ml-auto mt-5 flex min-h-11 items-center gap-2 rounded-md px-1 text-[15px] font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
             >
               Siguiente: {VISTAS[i + 1].corto}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

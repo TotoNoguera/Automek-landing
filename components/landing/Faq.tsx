@@ -1,13 +1,26 @@
 import { Plus } from "lucide-react";
 import { PENDIENTES, preguntasConRespuesta } from "@/lib/contenido";
+import { OFFER, formatPrecio } from "@/lib/landing";
 import { Section, SectionHeading, WhatsAppCta, WhatsAppPending } from "./primitives";
 
 // Solo respuestas verificadas contra el sistema o confirmadas. Las que dependen de datos pendientes se agregan
 // en lib/contenido.ts. Acá van las limitaciones, con claridad y sin protagonismo.
 const PREGUNTAS = [
   {
-    q: "¿Tengo que instalar un programa?",
-    a: "No. AUTOMEK se usa desde el navegador, en la computadora o en el celular, con usuario, contraseña e internet.",
+    q: "¿Qué incluye AUTOMEK?",
+    a: "Clientes y vehículos con su historial, presupuestos, órdenes de trabajo, agenda de turnos, caja con ingresos y egresos, cobros y saldos pendientes, productos con stock mínimo y reportes de gestión.",
+  },
+  {
+    q: "¿Puedo ver una demostración?",
+    a: "Sí. La pedís por WhatsApp, contás cómo trabaja tu taller y lo ves en el sistema. Es el primer paso, antes de decidir.",
+  },
+  {
+    q: "¿Cuánto cuesta?",
+    a: `${formatPrecio(OFFER.precioInicial)} por la implementación y el primer mes, y ${formatPrecio(OFFER.abonoMensual)} por mes desde el segundo. La capacitación y el soporte están incluidos, y los precios son finales, con impuestos incluidos.`,
+  },
+  {
+    q: "¿Tengo que instalar algo o saber de computación?",
+    a: "No hay que instalar nada: AUTOMEK se usa desde el navegador, en la computadora o en el celular, con usuario, contraseña e internet. Lo ves funcionando en la demostración y la capacitación está incluida.",
   },
   {
     q: "¿Se puede usar desde el celular?",
@@ -46,7 +59,7 @@ const PREGUNTAS = [
 export function Faq() {
   const preguntas = [...preguntasConRespuesta(PENDIENTES.preguntas), ...PREGUNTAS];
   return (
-    <Section id="preguntas">
+    <Section id="preguntas" tono="oscuro">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <SectionHeading title="Lo que conviene saber antes de pedir la demo" />
         <div>

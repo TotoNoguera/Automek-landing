@@ -33,6 +33,7 @@ export function WhatsAppCta({
   size = "lg",
   compacto = false,
   fallback = { href: "#precio", label: "Ver el precio" },
+  variante = "marca",
   className,
 }: {
   context: WhatsAppContext;
@@ -41,13 +42,17 @@ export function WhatsAppCta({
   /** Sin íconos en pantallas angostas */
   compacto?: boolean;
   fallback?: { href: string; label: string } | null;
+  /** "blanco" para fondos de marca, donde el botón azul no se ve */
+  variante?: "marca" | "blanco";
   className?: string;
 }) {
   const href = whatsAppHref(context);
   const classes = cn(
     ctaBase,
     ctaSizes[size],
-    "bg-brand-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_8px_24px_-14px_rgb(14_165_233/0.9)] hover:bg-brand-800",
+    variante === "blanco"
+      ? "bg-white text-brand-800 shadow-[0_10px_30px_-14px_rgb(0_0_0/0.6)] hover:bg-slate-100"
+      : "bg-brand-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_8px_24px_-14px_rgb(14_165_233/0.9)] hover:bg-brand-800",
     className
   );
 
@@ -83,21 +88,63 @@ export function WhatsAppPending({ className }: { className?: string }) {
   );
 }
 
-export function Section({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) {
+export type Tono = "oscuro" | "claro" | "marca";
+
+const FONDOS: Record<Tono, string> = {
+  oscuro: "bg-carbon-950 text-carbon-100",
+  claro: "bg-paper text-slate-700",
+  marca: "bg-brand-700 text-white",
+};
+
+/** Sección con aire propio: más compacta en celular, más amplia en escritorio. Alterna fondos oscuros, de papel y de marca. */
+export function Section({ id, tono, className, children }: { id?: string; tono?: Tono; className?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={cn("scroll-mt-16 px-5 py-12 sm:px-8 sm:py-20 lg:py-28", className)}>
+    <section id={id} className={cn("scroll-mt-16 px-5 py-14 sm:px-8 sm:py-20 lg:py-28", tono && FONDOS[tono], className)}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );
 }
 
-export const titulo2 = "titular text-[1.85rem] leading-[1.12] sm:text-[2.5rem] lg:text-[2.75rem]";
+export const titulo2 = "titular text-[1.95rem] leading-[1.1] sm:text-[2.5rem] lg:text-[2.9rem]";
 
-export function SectionHeading({ title, children, className }: { title: string; children?: React.ReactNode; className?: string }) {
+export function SectionHeading({
+  title,
+  children,
+  tono = "oscuro",
+  className,
+}: {
+  title: string;
+  children?: React.ReactNode;
+  tono?: Tono;
+  className?: string;
+}) {
+  const claro = tono === "claro";
   return (
     <div className={cn("max-w-2xl", className)}>
-      <h2 className={cn(titulo2, "text-white")}>{title}</h2>
-      {children && <p className="mt-4 text-pretty text-base leading-relaxed text-carbon-200 sm:text-lg">{children}</p>}
+      <h2 className={cn(titulo2, claro ? "text-carbon-950" : "text-white")}>{title}</h2>
+      {children && (
+        <p className={cn("mt-4 text-pretty text-[17px] leading-relaxed sm:text-lg", claro ? "text-slate-600" : tono === "marca" ? "text-sky-50" : "text-carbon-200")}>
+          {children}
+        </p>
+      )}
     </div>
+  );
+}
+
+/** Los tres ejes de la narrativa: cada uno tiene su color, primero como el problema y después como lo resuelto. */
+export type Eje = "plata" | "tiempo" | "tranquilidad";
+const EJES: Record<Eje, { texto: string; oscuro: string; claro: string; punto: string }> = {
+  plata: { texto: "Plata", oscuro: "text-brand-400", claro: "text-brand-700", punto: "bg-brand-500" },
+  tiempo: { texto: "Tiempo", oscuro: "text-amber-400", claro: "text-amber-800", punto: "bg-amber-500" },
+  tranquilidad: { texto: "Tranquilidad", oscuro: "text-emerald-400", claro: "text-emerald-700", punto: "bg-emerald-500" },
+};
+
+export function Etiqueta({ eje, tono = "oscuro", className }: { eje: Eje; tono?: "oscuro" | "claro"; className?: string }) {
+  const e = EJES[eje];
+  return (
+    <span className={cn("inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em]", tono === "claro" ? e.claro : e.oscuro, className)}>
+      <span aria-hidden="true" className={cn("h-2 w-2 rounded-full", e.punto)} />
+      {e.texto}
+    </span>
   );
 }
