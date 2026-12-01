@@ -1,0 +1,35 @@
+/* Animaciones propias de la landing (no tocan los estilos globales de la app).
+   Solo CSS: sin JavaScript, y se desactivan si la persona pide menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* El segundo elemento solo se desplaza: no se oculta, para no demorar la imagen principal */
+  .float {
+    animation: lift 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .floatLate {
+    animation: lift 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* Aparición al hacer scroll como mejora progresiva: sin soporte, el contenido se ve siempre */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lift {
+  from { transform: translateY(28px); }
+  to { transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0.15; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
