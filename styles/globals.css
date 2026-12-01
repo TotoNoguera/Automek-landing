@@ -15,6 +15,11 @@ body {
   @apply border-carbon-700;
 }
 
+/* El aviso de consentimiento ocupa el lugar de la barra de contacto del celular */
+html[data-consentimiento] [data-sticky-cta] {
+  display: none;
+}
+
 /* Títulos de la landing */
 .titular {
   @apply font-display font-bold text-balance;

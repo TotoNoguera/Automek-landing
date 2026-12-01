@@ -1,6 +1,7 @@
 /node_modules
 /.next/
 /out/
+/out-revision/
 /coverage
 *.tsbuildinfo
 next-env.d.ts

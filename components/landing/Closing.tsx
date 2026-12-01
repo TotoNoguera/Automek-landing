@@ -1,4 +1,6 @@
 import { LOGIN_URL, NAV_LINKS, whatsAppHref } from "@/lib/landing";
+import { MODO } from "@/lib/medicion";
+import { BotonPreferencias } from "@/components/medicion/BotonPreferencias";
 import { Brand, Section, WhatsAppCta, WhatsAppPending } from "./primitives";
 
 export function FinalCta() {
@@ -52,6 +54,9 @@ export function LandingFooter() {
             )}
             <li><a href={LOGIN_URL} className={link}>Ingresar al sistema</a></li>
             <li><a href="/privacidad" className={link}>Privacidad</a></li>
+            {MODO !== "apagado" && (
+              <li><BotonPreferencias className={link} /></li>
+            )}
           </ul>
         </div>
       </div>

@@ -13,7 +13,6 @@ import { Faq } from "@/components/landing/Faq";
 import { FinalCta, LandingFooter } from "@/components/landing/Closing";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { WhatsAppCta } from "@/components/landing/primitives";
-import { MetaPixel } from "@/components/landing/MetaPixel";
 
 const title = "AUTOMEK — Sistema de gestión para talleres mecánicos";
 const description =
@@ -54,7 +53,6 @@ export default function LandingPage() {
           <WhatsAppCta context="barra" label="Pedir demo" className="min-h-12 w-full" />
         </StickyCta>
       )}
-      <MetaPixel />
     </>
   );
 }

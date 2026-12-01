@@ -39,7 +39,7 @@
 
 /* En celular, con la barra inferior a la vista, se oculta el botón de arriba para no repetirlo */
 @media (max-width: 639px) {
-  :global(html[data-barra]) .ctaSuperior {
+  :global(html[data-barra]:not([data-consentimiento])) .ctaSuperior {
     visibility: hidden;
   }
 }

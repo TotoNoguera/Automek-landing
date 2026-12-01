@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Inter } from "next/font/google";
 import "@/styles/globals.css";
+import { Medicion } from "@/components/medicion/Medicion";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // Títulos: Archivo un poco expandida, con carácter de rotulado de taller sin caer en lo decorativo
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${archivo.variable} dark`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <Medicion />
+      </body>
     </html>
   );
 }

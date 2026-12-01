@@ -6,6 +6,7 @@ Landing de AUTOMEK y página de privacidad. Es un proyecto **separado del sistem
 - Datos comerciales sin confirmar (demo, implementación, soporte, condiciones, videos, testimonios): `lib/contenido.ts`. Lo que está vacío no se muestra.
 - Vista previa local: `npm run build` y `npm run preview` (http://localhost:4200).
 - Variables: `.env.example`.
+- Medición con el Pixel de Meta (apagada, con aviso de consentimiento y eventos documentados): `docs/medicion.md`.
 - Las capturas son del sistema con datos ficticios. Si cambia una pantalla del sistema, hay que revisar sus textos y capturas.
 
 ```

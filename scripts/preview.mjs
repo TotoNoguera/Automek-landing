@@ -6,8 +6,9 @@ import { gzipSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "out");
-const PORT = Number(process.env.PORT) || 4200;
+// "node scripts/preview.mjs out-revision 4201" sirve la compilación de revisión del consentimiento
+const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", process.argv[2] || "out");
+const PORT = Number(process.argv[3] || process.env.PORT) || 4200;
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "application/javascript", ".css": "text/css", ".webp": "image/webp", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2" };
 const esArchivo = (f) => {
   try {

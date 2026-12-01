@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   OFFER,
   formatPrecio,
-  parsePixelId,
   parseWhatsAppNumber,
   whatsAppHref,
 } from "./landing";
@@ -29,15 +28,5 @@ describe("WhatsApp de la landing", () => {
     expect(href.origin + href.pathname).toBe("https://wa.me/5491155550199");
     expect(href.searchParams.get("text")).toContain("$260.000");
     expect(href.searchParams.get("text")).toContain("$154.000");
-  });
-});
-
-describe("Meta Pixel", () => {
-  it("solo se activa con ID numérico y habilitación explícita", () => {
-    expect(parsePixelId("123456789012345", undefined)).toBeNull();
-    expect(parsePixelId("123456789012345", "false")).toBeNull();
-    expect(parsePixelId("<script>", "true")).toBeNull();
-    expect(parsePixelId(undefined, "true")).toBeNull();
-    expect(parsePixelId("123456789012345", "true")).toBe("123456789012345");
   });
 });

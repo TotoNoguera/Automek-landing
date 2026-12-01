@@ -1,6 +1,6 @@
 /**
- * Configuración comercial de la landing. Es el único lugar donde se cambian precios, número de WhatsApp,
- * dominio y medición. Las variables NEXT_PUBLIC_* se fijan al compilar: después de cambiarlas hay que volver a desplegar.
+ * Configuración comercial de la landing. Es el único lugar donde se cambian precios, número de WhatsApp
+ * y dominio (la medición está en lib/medicion.ts). Las variables NEXT_PUBLIC_* se fijan al compilar: después de cambiarlas hay que volver a desplegar.
  */
 
 export const OFFER = {
@@ -56,17 +56,6 @@ export type WhatsAppContext = keyof typeof WHATSAPP_MESSAGES;
 export function whatsAppHref(context: WhatsAppContext, number: string | null = WHATSAPP_NUMBER): string | null {
   return number ? `https://wa.me/${number}?text=${encodeURIComponent(WHATSAPP_MESSAGES[context])}` : null;
 }
-
-/**
- * Meta Pixel: solo se carga si hay un ID numérico Y el seguimiento fue habilitado explícitamente.
- * PENDIENTE: definir ambas variables cuando se apruebe la medición.
- */
-export function parsePixelId(id: string | undefined, enabled: string | undefined): string | null {
-  const value = (id ?? "").trim();
-  return enabled === "true" && /^\d{5,20}$/.test(value) ? value : null;
-}
-
-export const META_PIXEL_ID = parsePixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID, process.env.NEXT_PUBLIC_META_PIXEL_ENABLED);
 
 export const NAV_LINKS = [
   { href: "#funcionalidades", label: "El sistema" },

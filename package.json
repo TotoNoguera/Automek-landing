@@ -8,7 +8,9 @@
     "build": "next build",
     "lint": "next lint",
     "test": "vitest run",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "build:revision": "node scripts/build-revision.mjs",
+    "preview:revision": "node scripts/preview.mjs out-revision 4201"
   },
   "dependencies": {
     "clsx": "^2.0.0",

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { META_PIXEL_ID, SITE_URL, WHATSAPP_NUMBER } from "@/lib/landing";
-import { MetaPixel } from "@/components/landing/MetaPixel";
+import { SITE_URL, WHATSAPP_NUMBER } from "@/lib/landing";
+import { MODO } from "@/lib/medicion";
+import { BotonPreferencias } from "@/components/medicion/BotonPreferencias";
 import { Brand } from "@/components/landing/primitives";
 
 // BORRADOR INCOMPLETO, sin validación legal. Describe lo que hace esta web; no cubre los datos que los talleres
@@ -61,17 +62,40 @@ export default function PrivacidadPage() {
         )}
         <section>
           <h2 className="font-semibold text-white">Medición y cookies</h2>
-          <p className="mt-1">
-            {META_PIXEL_ID
-              ? "Este sitio usa el Pixel de Meta para medir las visitas y los clics hacia WhatsApp que llegan desde publicidad. Meta puede usar cookies y tratar esos datos según su propia política de privacidad."
-              : "Este sitio comercial no tiene activadas herramientas de publicidad ni de analítica de terceros."}
-          </p>
+          {MODO === "apagado" ? (
+            <p className="mt-1">Este sitio comercial no tiene activadas herramientas de publicidad ni de analítica de terceros.</p>
+          ) : (
+            // PROPUESTA sin aprobar ni validar legalmente. Si cambia, cambiar VERSION_CONSENTIMIENTO en lib/medicion.ts.
+            <>
+              {MODO === "revision" && <p className="mt-1 font-semibold text-amber-400">Texto propuesto, pendiente de aprobación.</p>}
+              <p className="mt-1">
+                Este sitio puede usar el Pixel de Meta para medir las visitas y los clics en los botones de WhatsApp, y para
+                evaluar y dirigir la publicidad de AUTOMEK en los servicios de Meta. Solo se activa si lo aceptás en el aviso
+                del sitio.
+              </p>
+              <p className="mt-3">
+                Si lo aceptás, Meta recibe datos como la dirección de la página, de dónde llegaste, el botón que tocaste, tu
+                dirección IP y datos de tu navegador. Puede usar cookies, como _fbp y _fbc, y relacionar esa información con
+                tu cuenta según sus propias políticas. AUTOMEK no incluye en esos eventos tu nombre, tu teléfono ni lo que
+                escribís.
+              </p>
+              <p className="mt-3">
+                El sitio guarda tu elección en tu navegador. Podés cambiarla cuando quieras en «Preferencias de seguimiento».
+                Al retirar el permiso, el sitio deja de medir y borra las cookies del Pixel en este sitio; eso no elimina lo
+                que Meta ya haya recibido.
+              </p>
+              <BotonPreferencias className="mt-3 min-h-11 text-brand-400 underline underline-offset-4" />
+            </>
+          )}
         </section>
         <section>
           <h2 className="font-semibold text-white">Alojamiento e ingreso al sistema</h2>
           <p className="mt-1">
-            El proveedor de alojamiento puede registrar datos técnicos de cada visita, como la dirección IP y el navegador.
-            Este sitio comercial no guarda cookies propias. El ingreso al sistema se hace en otra dirección, que usa las
+            El proveedor de alojamiento puede registrar datos técnicos de cada visita, como la dirección IP y el navegador.{" "}
+            {MODO === "apagado"
+              ? "Este sitio comercial no guarda cookies propias."
+              : "Sin tu consentimiento, este sitio comercial no guarda cookies de medición ni de publicidad."}{" "}
+            El ingreso al sistema se hace en otra dirección, que usa las
             cookies necesarias para iniciar y mantener la sesión.
           </p>
         </section>
@@ -79,7 +103,6 @@ export default function PrivacidadPage() {
       <Link href="/" prefetch={false} className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-brand-400 hover:text-brand-300">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Volver al inicio
       </Link>
-      <MetaPixel />
     </main>
   );
 }
