@@ -91,7 +91,7 @@ describe("eventos", () => {
   it("registra un PageView por cambio de página, sin repetir", () => {
     const { medidor, ordenes } = preparar();
     for (const ruta of ["/", "/", "/privacidad", "/privacidad", "/"]) medidor.pagina(ruta);
-    expect(ordenes().filter((o) => o[1] === "PageView")).toHaveLength(3);
+    expect(ordenes().filter((o) => o[1] === "PageView" || (o[0] === "trackSingle" && o[2] === "PageView"))).toHaveLength(3);
   });
 
   it("un clic produce un solo evento Contact, y el doble clic no lo repite", () => {
@@ -223,6 +223,22 @@ describe("valores enviados a Meta: solo los permitidos", () => {
       ["trackCustom", "Cualquiera"],
     ];
     for (const m of malos) expect(validarOrden(m, ID), JSON.stringify(m)).not.toBeNull();
+  });
+});
+
+describe("PageView en la navegación interna", () => {
+  it("el primero de la carga usa track y los siguientes usan trackSingle con el ID del Pixel", () => {
+    const { medidor, ordenes } = preparar();
+    for (const ruta of ["/", "/privacidad", "/", "/"]) medidor.pagina(ruta);
+    expect(ordenes().slice(2)).toEqual([["track", "PageView"], ["trackSingle", ID, "PageView"], ["trackSingle", ID, "PageView"]]);
+    expect(ordenes().map((o) => validarOrden(o, ID))).toEqual(ordenes().map(() => null));
+  });
+
+  it("la validación solo acepta trackSingle para PageView y con el ID correcto", () => {
+    expect(validarOrden(["trackSingle", ID, "PageView"], ID)).toBeNull();
+    for (const mala of [["trackSingle", "999999", "PageView"], ["trackSingle", ID, "Contact"], ["trackSingle", ID, "PageView", { x: 1 }], ["trackSingle", ID]]) {
+      expect(validarOrden(mala, ID), JSON.stringify(mala)).not.toBeNull();
+    }
   });
 });
 

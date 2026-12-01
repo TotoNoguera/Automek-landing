@@ -143,6 +143,7 @@ export function validarOrden(orden: unknown[], id: string): string | null {
   if (accion === "set") return a === "autoConfig" && b === false && orden[3] === id && orden.length === 4 ? null : "set no permitido";
   if (accion === "init") return a === id && orden.length === 2 ? null : "init con datos de más";
   if (accion === "consent") return a === "revoke" && orden.length === 2 ? null : "consent no permitido";
+  if (accion === "trackSingle") return a === id && b === "PageView" && orden.length === 3 ? null : "trackSingle no permitido";
   if (accion !== "track") return "acción desconocida " + String(accion);
   if (!(EVENTOS_PERMITIDOS as readonly unknown[]).includes(a)) return "evento no permitido " + String(a);
   if (a === "PageView") return orden.length === 2 ? null : "PageView con parámetros";
@@ -196,6 +197,7 @@ export function crearMedidor(fbq: Fbq, id: string) {
   fbq("init", id);
 
   let ultimaRuta: string | null = null;
+  let primeraVisita = true;
   const ultimoClic = new Map<string, number>();
 
   return {
@@ -203,7 +205,11 @@ export function crearMedidor(fbq: Fbq, id: string) {
     pagina(ruta: string) {
       if (ruta === ultimaRuta) return false;
       ultimaRuta = ruta;
-      fbq("track", "PageView");
+      // La biblioteca de Meta descarta todo "track PageView" posterior al primero de la misma carga de página
+      // (comprobado con la biblioteca real). "trackSingle" sí registra la visita nueva al navegar dentro del sitio.
+      if (primeraVisita) fbq("track", "PageView");
+      else fbq("trackSingle", id, "PageView");
+      primeraVisita = false;
       return true;
     },
     /** Un único evento por clic. No incluye teléfono, mensaje ni ningún dato de la persona. */
