@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Zonas donde la barra sobra: ya hay un botón de contacto a la vista. */
-const OCULTAR_EN = ["inicio", "demo-cta", "precio", "contacto", "pie"];
+const OCULTAR_EN = ["portada-acciones", "sistema-cta", "precio", "contacto", "pie"];
 
 /**
  * Barra de contacto al alcance del pulgar, solo en celular. El botón llega como `children`

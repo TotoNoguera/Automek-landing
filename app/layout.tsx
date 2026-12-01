@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "@/styles/globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Títulos: Archivo un poco expandida, con carácter de rotulado de taller sin caer en lo decorativo
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", preload: false });
 
 export const metadata: Metadata = {
   title: "AUTOMEK — Sistema de gestión para talleres mecánicos",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${inter.variable} dark`}>
+    <html lang="es" className={`${inter.variable} ${archivo.variable} dark`}>
       <body className="font-sans">{children}</body>
     </html>
   );

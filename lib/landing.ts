@@ -69,7 +69,8 @@ export function parsePixelId(id: string | undefined, enabled: string | undefined
 export const META_PIXEL_ID = parsePixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID, process.env.NEXT_PUBLIC_META_PIXEL_ENABLED);
 
 export const NAV_LINKS = [
-  { href: "#demo", label: "Cómo funciona" },
+  { href: "#funcionalidades", label: "El sistema" },
+  { href: "#control", label: "Caja y cobros" },
   { href: "#quien", label: "Quién está detrás" },
   { href: "#precio", label: "Precio" },
   { href: "#preguntas", label: "Preguntas" },

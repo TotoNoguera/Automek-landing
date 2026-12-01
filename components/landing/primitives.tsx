@@ -14,7 +14,7 @@ export function Brand({ className }: { className?: string }) {
 }
 
 const ctaBase =
-  "group/cta inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition duration-200 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-carbon-950";
+  "group/cta inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition duration-200 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-carbon-950";
 
 const ctaSizes = {
   sm: "min-h-11 whitespace-nowrap px-3.5 text-sm sm:min-h-10",
@@ -47,7 +47,7 @@ export function WhatsAppCta({
   const classes = cn(
     ctaBase,
     ctaSizes[size],
-    "bg-brand-700 text-white shadow-[0_10px_30px_-12px_rgb(14_165_233/0.8)] hover:bg-brand-800 motion-safe:hover:-translate-y-0.5",
+    "bg-brand-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_8px_24px_-14px_rgb(14_165_233/0.9)] hover:bg-brand-800",
     className
   );
 
@@ -85,27 +85,18 @@ export function WhatsAppPending({ className }: { className?: string }) {
 
 export function Section({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={cn("scroll-mt-16 px-5 py-14 sm:px-8 sm:py-20 lg:py-24", className)}>
+    <section id={id} className={cn("scroll-mt-16 px-5 py-12 sm:px-8 sm:py-20 lg:py-28", className)}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  children,
-  className,
-}: {
-  eyebrow?: string;
-  title: string;
-  children?: React.ReactNode;
-  className?: string;
-}) {
+export const titulo2 = "titular text-[1.85rem] leading-[1.12] sm:text-[2.5rem] lg:text-[2.75rem]";
+
+export function SectionHeading({ title, children, className }: { title: string; children?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      {eyebrow && <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-brand-400">{eyebrow}</p>}
-      <h2 className="text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl">{title}</h2>
+      <h2 className={cn(titulo2, "text-white")}>{title}</h2>
       {children && <p className="mt-4 text-pretty text-base leading-relaxed text-carbon-200 sm:text-lg">{children}</p>}
     </div>
   );

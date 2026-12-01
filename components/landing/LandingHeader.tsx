@@ -5,9 +5,19 @@ import { Menu, X } from "lucide-react";
 import { LOGIN_URL, NAV_LINKS } from "@/lib/landing";
 import { Brand, WhatsAppCta } from "./primitives";
 import styles from "./landing.module.css";
+import { cn } from "@/lib/utils";
 
 export function LandingHeader() {
   const [open, setOpen] = useState(false);
+  // Arriba de todo la barra se funde con la portada; al bajar gana fondo y borde
+  const [bajo, setBajo] = useState(false);
+
+  useEffect(() => {
+    const alMover = () => setBajo(window.scrollY > 8);
+    alMover();
+    window.addEventListener("scroll", alMover, { passive: true });
+    return () => window.removeEventListener("scroll", alMover);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -17,15 +27,20 @@ export function LandingHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-carbon-700/70 bg-carbon-950/90 backdrop-blur">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b backdrop-blur transition-colors duration-200",
+        bajo || open ? "border-carbon-600/80 bg-carbon-950/95" : "border-transparent bg-carbon-950/60"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-8">
         <a href="#inicio" aria-label="AUTOMEK, volver al inicio" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center">
           <Brand />
         </a>
 
-        <nav aria-label="Secciones" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Secciones" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-carbon-200 transition-colors hover:text-white">
+            <a key={l.href} href={l.href} className="rounded-sm py-1 text-sm text-carbon-200 underline-offset-8 transition-colors hover:text-white hover:underline hover:decoration-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
               {l.label}
             </a>
           ))}

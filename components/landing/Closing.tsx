@@ -3,23 +3,20 @@ import { Brand, Section, WhatsAppCta, WhatsAppPending } from "./primitives";
 
 export function FinalCta() {
   return (
-    <Section id="contacto" className="relative overflow-hidden border-t border-carbon-700/70 bg-carbon-900">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(60%_70%_at_50%_100%,rgb(14_165_233/0.18),transparent)]"
-      />
-      <div className="relative mx-auto max-w-3xl text-center">
-        <h2 className="text-balance text-[2.1rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
+    <Section id="contacto" className="border-t border-brand-500/40 bg-[linear-gradient(180deg,#0b1a26_0%,#08090b_100%)]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <h2 className="titular text-[2.1rem] font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem]">
           Traé a la demo ese caso que hoy te complica
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-pretty text-lg leading-relaxed text-carbon-200">
-          Un saldo, un auto que vuelve o un presupuesto que querés ordenar. Contá cómo lo manejás y miralo en AUTOMEK.
-        </p>
-        <div className="mt-8 flex justify-center">
-          <WhatsAppCta context="final" className="w-full sm:w-auto sm:px-10" />
+        <div>
+          <p className="text-pretty text-lg leading-relaxed text-carbon-100">
+            Un saldo que no cierra, un auto que vuelve o los presupuestos sin ordenar. Contá cómo lo manejás hoy y miralo en
+            AUTOMEK.
+          </p>
+          <WhatsAppCta context="final" className="mt-6 w-full sm:w-auto sm:px-9" />
+          <WhatsAppPending className="mt-3" />
+          <p className="mt-3 text-sm text-carbon-300">Se abre WhatsApp. El mensaje no se envía hasta que vos lo mandes.</p>
         </div>
-        <WhatsAppPending className="mt-3" />
-        <p className="mt-4 text-sm text-carbon-300">Se abre WhatsApp. El mensaje no se envía hasta que vos lo mandes.</p>
       </div>
     </Section>
   );

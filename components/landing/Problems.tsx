@@ -1,64 +1,43 @@
-import { Section, SectionHeading } from "./primitives";
+import { cn } from "@/lib/utils";
+import { Section, titulo2 } from "./primitives";
 import styles from "./landing.module.css";
 
-/** Recorrido ilustrativo de un día. No es el testimonio de un taller. El dolor se ve también en celular. */
-const MOMENTOS = [
-  {
-    hora: "8:15",
-    escena: "“¿Quién venía hoy?”",
-    dolor: "Los turnos anotados entre mensajes y papeles.",
-    respuesta: "Abrís la agenda y ves los turnos del día y su estado.",
-  },
-  {
-    hora: "10:40",
-    escena: "“¿Mi auto ya está?”",
-    dolor: "El cliente pregunta y vos salís a averiguar.",
-    respuesta: "Consultás el estado de la orden. Cuando está lista, el aviso queda redactado para que lo envíes.",
-  },
-  {
-    hora: "11:30",
-    escena: "“¿Cuánto le habías pasado?”",
-    dolor: "Un precio dicho de palabra y otro en un papel.",
-    respuesta: "El presupuesto queda guardado con el auto y su estado.",
-  },
-  {
-    hora: "12:30",
-    escena: "“¿Qué le hicimos la otra vez?”",
-    dolor: "La respuesta está en un cuaderno, o en la memoria.",
-    respuesta: "Abrís el historial del vehículo y ves lo que cargaste.",
-  },
-  {
-    hora: "16:00",
-    escena: "“Fui a buscar el filtro y no había”",
-    dolor: "Te enterás cuando ya lo necesitás.",
-    respuesta: "Cargás un mínimo y el inicio te muestra qué repuestos llegaron a ese nivel.",
-  },
-  {
-    hora: "18:30",
-    escena: "“Trabajamos todo el día, ¿y la plata?”",
-    dolor: "Señas, pagos parciales y gastos mezclados.",
-    respuesta: "En Caja ves ingresos, egresos y resultado; en Deudas, lo que falta cobrar.",
-  },
+/**
+ * Situaciones de todos los días, no testimonios. El color de la marca repite el de los avisos del sistema:
+ * rojo para lo atrasado, ámbar para lo pendiente y celeste para lo que está listo.
+ */
+const SITUACIONES = [
+  { frase: "¿Mi auto ya está?", detalle: "Estaba listo desde ayer y nadie le avisó al cliente.", tono: "bg-brand-400" },
+  { frase: "Después te paso lo que falta", detalle: "Pasan las semanas y el saldo depende de que alguien se acuerde.", tono: "bg-amber-400" },
+  { frase: "¿Cuánto me habías pasado?", detalle: "Diste un precio, no contestaron y ya no sabés si quedó pendiente.", tono: "bg-amber-400" },
+  { frase: "Ese auto está parado hace días", detalle: "La orden se atrasó y te enterás cuando el dueño reclama.", tono: "bg-red-400" },
+  { frase: "Fui a buscar el filtro y no había", detalle: "El repuesto se terminó justo con el auto en el elevador.", tono: "bg-amber-400" },
+  { frase: "Trabajamos todo el día, ¿y la plata?", detalle: "Señas, pagos parciales y gastos mezclados sin una cuenta clara.", tono: "bg-red-400" },
 ];
 
 export function Problems() {
   return (
     <Section id="problemas">
-      <SectionHeading eyebrow="Un día en tu taller" title="El problema no es arreglar autos. Es acordarte de todo lo demás" />
-      <ol className="mt-10 grid gap-x-14 sm:mt-14 lg:grid-cols-2">
-        {MOMENTOS.map((m) => (
-          <li key={m.hora} className={`relative border-l border-carbon-600 pb-6 pl-5 last:pb-0 sm:pb-8 sm:pl-6 ${styles.reveal}`}>
-            <span aria-hidden="true" className="absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full bg-brand-400 ring-4 ring-carbon-950" />
-            <p className="text-sm font-bold tabular-nums text-brand-400">{m.hora}</p>
-            <h3 className="mt-1 text-balance text-[1.3rem] font-bold leading-snug tracking-tight text-white">{m.escena}</h3>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-carbon-300">{m.dolor}</p>
-            <p className="mt-2 rounded-xl border border-carbon-700 bg-carbon-900 px-3.5 py-2.5 text-[15px] leading-snug text-carbon-100 sm:px-4 sm:py-3 sm:leading-relaxed">
-              <span className="font-semibold text-brand-400">Con AUTOMEK: </span>
-              {m.respuesta}
-            </p>
-          </li>
-        ))}
-      </ol>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className={cn(titulo2, "text-white")}>Arreglar el auto es una cosa. Acordarte de todo lo demás, otra</h2>
+          <p className="mt-4 text-pretty text-base leading-relaxed text-carbon-200 sm:text-lg">
+            Cuando el taller se lleva entre el cuaderno, el WhatsApp y la memoria, estas frases se repiten.
+          </p>
+        </div>
+
+        <ul className="border-t border-carbon-600/70">
+          {SITUACIONES.map((s) => (
+            <li key={s.frase} className={cn("grid grid-cols-[auto_1fr] gap-x-4 border-b border-carbon-600/70 py-3.5 sm:gap-x-6 sm:py-6", styles.reveal)}>
+              <span aria-hidden="true" className={cn("mt-2.5 h-2 w-2 rounded-full sm:mt-3", s.tono)} />
+              <div>
+                <h3 className="titular text-[1.15rem] leading-snug text-white sm:text-[1.65rem]">“{s.frase}”</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-carbon-300 sm:text-base">{s.detalle}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

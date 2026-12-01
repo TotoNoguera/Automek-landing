@@ -1,7 +1,8 @@
 import { Check } from "lucide-react";
 import { PENDIENTES, condicionesConDetalle } from "@/lib/contenido";
 import { OFFER, formatPrecio } from "@/lib/landing";
-import { WhatsAppCta, WhatsAppPending } from "./primitives";
+import { cn } from "@/lib/utils";
+import { WhatsAppCta, WhatsAppPending, titulo2 } from "./primitives";
 
 function Incluye({ items }: { items: Array<{ texto: string; detalle?: string | null }> }) {
   return (
@@ -23,23 +24,21 @@ function Incluye({ items }: { items: Array<{ texto: string; detalle?: string | n
 export function Pricing() {
   const condiciones = condicionesConDetalle(PENDIENTES.condiciones);
   return (
-    <section id="precio" className="scroll-mt-16 bg-slate-100 px-5 py-14 text-slate-700 sm:px-8 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-4xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-brand-700">Precio</p>
-          <h2 className="mt-3 text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-4xl">
-            Un pago para empezar. Un abono para seguir
-          </h2>
-          <p className="mt-3 text-lg">En pesos, con impuestos incluidos.</p>
+    <section id="precio" className="scroll-mt-16 bg-slate-100 px-5 py-12 text-slate-700 sm:px-8 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-5xl">
+        <div className="max-w-2xl">
+          <h2 className={cn(titulo2, "text-slate-950")}>El precio, antes de hablar con nadie</h2>
+          <p className="mt-4 text-base leading-relaxed sm:text-lg">
+            Un pago para empezar y un abono mensual desde el segundo mes. En pesos, con impuestos incluidos.
+          </p>
         </div>
 
-        <ol className="mt-10 grid gap-4 md:grid-cols-2 md:items-stretch">
-          <li className="rounded-3xl border-2 border-brand-700 bg-white p-6 shadow-[0_24px_60px_-30px_rgb(3_105_161/0.45)] sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-wide text-brand-700">1. Para empezar</p>
-            <p className="mt-3 text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-slate-950 sm:text-6xl">
-              {formatPrecio(OFFER.precioInicial)}
-            </p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">Implementación + primer mes</p>
+        {/* Un solo plan en dos momentos: un mismo bloque, no dos tarjetas que compiten */}
+        <ol className="mt-10 grid overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-[0_30px_70px_-50px_rgb(15_23_42/0.55)] md:grid-cols-[1.15fr_1fr]">
+          <li className="border-t-4 border-brand-700 p-6 sm:p-10">
+            <p className="font-semibold text-brand-700">Para empezar</p>
+            <p className="titular mt-3 text-[3.25rem] leading-none text-slate-950 sm:text-[4rem]">{formatPrecio(OFFER.precioInicial)}</p>
+            <p className="mt-3 text-lg font-semibold text-slate-900">Implementación + primer mes</p>
             <Incluye
               items={[
                 { texto: "Implementación y puesta en marcha", detalle: PENDIENTES.implementacion },
@@ -49,22 +48,20 @@ export function Pricing() {
               ]}
             />
           </li>
-          <li className="rounded-3xl border border-slate-300 bg-white p-6 sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-wide text-slate-600">2. Desde el segundo mes</p>
+          <li className="border-t border-slate-200 bg-slate-50 p-6 sm:p-10 md:border-l md:border-t-4 md:border-t-slate-300">
+            <p className="font-semibold text-slate-600">Desde el segundo mes</p>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
-              <span className="text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-slate-950 sm:text-6xl">
-                {formatPrecio(OFFER.abonoMensual)}
-              </span>
+              <span className="titular text-[3.25rem] leading-none text-slate-950 sm:text-[4rem]">{formatPrecio(OFFER.abonoMensual)}</span>
               <span className="text-lg font-semibold text-slate-700">por mes</span>
             </p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">Abono mensual</p>
-            <p className="mt-3 leading-relaxed">El primer mes ya está dentro del pago inicial.</p>
+            <p className="mt-3 text-lg font-semibold text-slate-900">Abono mensual</p>
             <Incluye items={[{ texto: "Soporte sin cargo aparte" }]} />
+            <p className="mt-5 text-[15px] leading-relaxed text-slate-600">El primer mes ya está dentro del pago inicial.</p>
           </li>
         </ol>
 
         {condiciones.length > 0 && (
-          <div className="mt-4 rounded-3xl border border-slate-300 bg-white p-6 sm:p-8">
+          <div className="mt-4 rounded-2xl border border-slate-300 bg-white p-6 sm:p-8">
             <h3 className="text-lg font-bold text-slate-950">Antes de decidir</h3>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               {condiciones.map((c) => (
@@ -77,7 +74,7 @@ export function Pricing() {
           </div>
         )}
 
-        <div className="mt-8 flex flex-col items-center">
+        <div className="mt-8 flex flex-col items-start">
           <WhatsAppCta context="precio" className="w-full sm:w-auto sm:px-10" fallback={{ href: "#preguntas", label: "Ver preguntas frecuentes" }} />
           <WhatsAppPending className="mt-3" />
         </div>

@@ -10,6 +10,10 @@ const PREGUNTAS = [
     a: "No. AUTOMEK se usa desde el navegador, en la computadora o en el celular, con usuario, contraseña e internet.",
   },
   {
+    q: "¿Se puede usar desde el celular?",
+    a: "Sí, desde el navegador. En pantallas chicas, algunas tablas se deslizan hacia los costados o muestran menos columnas que en la computadora.",
+  },
+  {
     q: "¿AUTOMEK les manda mensajes a mis clientes?",
     a: "No los envía solo. Deja redactados la confirmación de turno, el aviso de auto listo y el recordatorio de pago. Vos los revisás y los enviás.",
   },
@@ -19,7 +23,11 @@ const PREGUNTAS = [
   },
   {
     q: "¿Me avisa si un presupuesto quedó sin respuesta?",
-    a: "No tiene seguimiento automático. Podés filtrar la lista de presupuestos y ver los pendientes.",
+    a: "No hace seguimiento automático ni te avisa. Podés filtrar la lista de presupuestos y ver los que siguen pendientes.",
+  },
+  {
+    q: "¿Qué pasa si cargo mal un movimiento en la Caja?",
+    a: "Un administrador lo puede anular indicando el motivo. No se borra: la anulación queda registrada.",
   },
   {
     q: "¿Sirve para facturar ante ARCA?",
@@ -40,7 +48,7 @@ export function Faq() {
   return (
     <Section id="preguntas">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <SectionHeading eyebrow="Preguntas frecuentes" title="Lo que conviene saber antes" />
+        <SectionHeading title="Lo que conviene saber antes de pedir la demo" />
         <div>
           <div className="divide-y divide-carbon-700 border-y border-carbon-700">
             {preguntas.map((p) => (

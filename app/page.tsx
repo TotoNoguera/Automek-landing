@@ -3,10 +3,11 @@ import { SITE_URL, whatsAppHref } from "@/lib/landing";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { Hero } from "@/components/landing/Hero";
 import { Problems } from "@/components/landing/Problems";
-import { Benefits } from "@/components/landing/Benefits";
-import { DemoSection } from "@/components/landing/DemoSection";
+import { Solution } from "@/components/landing/Solution";
+import { SystemTour } from "@/components/landing/SystemTour";
+import { Control } from "@/components/landing/Control";
+import { Daily } from "@/components/landing/Daily";
 import { Trust } from "@/components/landing/Trust";
-import { Process } from "@/components/landing/Process";
 import { Pricing } from "@/components/landing/Pricing";
 import { Faq } from "@/components/landing/Faq";
 import { FinalCta, LandingFooter } from "@/components/landing/Closing";
@@ -38,10 +39,11 @@ export default function LandingPage() {
       <main id="contenido">
         <Hero />
         <Problems />
-        <Benefits />
-        <DemoSection />
+        <Solution />
+        <SystemTour />
+        <Control />
+        <Daily />
         <Trust />
-        <Process />
         <Pricing />
         <Faq />
         <FinalCta />

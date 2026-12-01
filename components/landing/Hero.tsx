@@ -1,64 +1,65 @@
-import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-import avisos from "@/public/landing/v2-inicio-avisos-movil.webp";
+import inicio from "@/public/landing/esc-inicio.webp";
+import avisos from "@/public/landing/v3-inicio-avisos-movil.webp";
+import pagos from "@/public/landing/v3-orden-pagos.webp";
 import { PENDIENTES } from "@/lib/contenido";
 import { cn } from "@/lib/utils";
+import { Pantalla } from "./Pantalla";
 import { WhatsAppCta, WhatsAppPending, secondaryLink } from "./primitives";
 import styles from "./landing.module.css";
 
-const ALT = "Avisos del inicio de AUTOMEK: turno sin confirmar, orden demorada, deudas pendientes de cobro, stock bajo y vehículo listo para entregar";
-
 export function Hero() {
   return (
-    <div id="inicio" className="relative scroll-mt-16 overflow-hidden border-b border-carbon-700/70">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-12%] top-[4%] h-[640px] w-[860px] max-w-[130%] bg-[radial-gradient(closest-side,rgb(14_165_233/0.15),transparent)]"
-      />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pb-12 pt-5 sm:px-8 sm:pb-16 sm:pt-14 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-14 lg:py-16">
-        <div className={styles.enter}>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-brand-400 sm:tracking-[0.14em]">Sistema de gestión para talleres mecánicos</p>
-          <h1 className="mt-3 sm:mt-4 text-balance text-[2rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white min-[390px]:text-[2.2rem] sm:text-5xl xl:text-[3.5rem]">
-            Sabé qué auto está listo, quién te debe y cuánto entró
-          </h1>
-          <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-carbon-200 sm:mt-5 sm:text-lg">
-            En el inicio ves los autos para entregar, las órdenes demoradas, la plata pendiente de cobro y el stock bajo. En Caja,
-            lo que entró y salió.
-          </p>
-
-          <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row">
-            <WhatsAppCta context="hero" />
-            <a href="#demo" className={cn(secondaryLink, "max-sm:hidden")}>
-              Ver cómo funciona
-            </a>
+    <div id="inicio" className={cn("relative -mt-16 scroll-mt-16 overflow-hidden border-b border-carbon-700/70 pt-16", styles.portada)}>
+      <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-7 sm:px-8 sm:pb-16 sm:pt-14">
+        {/* Titular a la izquierda y explicación con los botones a la derecha, alineados por abajo */}
+        <div className={cn("grid gap-y-5 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] lg:items-end lg:gap-x-12", styles.enter)}>
+          <div>
+            <p className="flex items-center gap-2.5 text-sm font-semibold text-brand-400">
+              <span aria-hidden="true" className="h-px w-7 bg-brand-400" />
+              Sistema de gestión para talleres mecánicos
+            </p>
+            <h1 className="titular mt-4 text-[1.95rem] font-extrabold leading-[1.07] text-white min-[390px]:text-[2.15rem] sm:text-5xl lg:text-[3.15rem] xl:text-[3.4rem]">
+              Sabé qué auto está listo, quién te debe y <span className="whitespace-nowrap">cuánto entró</span>
+            </h1>
           </div>
-          <WhatsAppPending className="mt-3" />
-          <p className="mt-3 text-sm leading-relaxed text-carbon-300">
-            Se abre WhatsApp con un mensaje listo. Podés cambiarlo antes de enviarlo.
-            {PENDIENTES.demo && <> {PENDIENTES.demo}</>}
-          </p>
-          <a href="#precio" className="mt-1 hidden min-h-11 items-center gap-1.5 text-sm lg:flex lg:w-fit font-semibold text-brand-400 underline-offset-4 hover:underline">
-            Precio publicado. Ver qué incluye
-            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </a>
+
+          <div className="lg:pb-1.5">
+            <p className="max-w-xl text-pretty text-base leading-relaxed text-carbon-200 sm:text-lg">
+              AUTOMEK junta turnos, presupuestos, órdenes, cobros, caja y stock de tu taller. Abrís el inicio y ves qué
+              necesita tu atención hoy.
+            </p>
+            <div id="portada-acciones" className="mt-5 flex flex-col gap-1.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
+              <WhatsAppCta context="hero" className="whitespace-nowrap max-[359px]:gap-1.5 max-[359px]:px-2 max-[359px]:text-[15px]" />
+              <a href="#funcionalidades" className={cn(secondaryLink, "sm:whitespace-nowrap max-sm:min-h-11 max-sm:border-0 max-sm:py-0 max-sm:text-[15px] max-sm:text-brand-400")}>
+                Ver el sistema
+              </a>
+            </div>
+            <WhatsAppPending className="mt-3" />
+            <p className="mt-2 text-sm leading-relaxed text-carbon-300 sm:mt-3">
+              Se abre WhatsApp con el mensaje escrito. No se envía hasta que vos lo mandes.
+              {PENDIENTES.demo && <> {PENDIENTES.demo}</>}
+            </p>
+          </div>
         </div>
 
-        {/* Una sola idea: lo que AUTOMEK pone a la vista al abrirlo */}
-        <figure className={cn("mx-auto w-full min-w-0 max-w-[420px] lg:max-w-[500px]", styles.float)}>
-          <div className="rounded-3xl border border-carbon-600 bg-carbon-900/90 p-2 shadow-[0_40px_90px_-40px_rgb(14_165_233/0.55)] sm:p-3">
-            <p aria-hidden="true" className="px-2 pb-1.5 pt-1 text-sm font-semibold text-white sm:pb-2">
-              Los avisos del inicio
-            </p>
-            <Image src={avisos} alt={ALT} priority sizes="(min-width: 1024px) 480px, 92vw" className="h-auto w-full rounded-xl" />
+        {/* El producto: pantalla completa en escritorio; en celular, los avisos a tamaño legible */}
+        <div className={cn("relative mt-8 sm:mt-12", styles.float)}>
+          <Pantalla
+            movil={avisos}
+            escritorio={inicio}
+            titulo="Inicio del sistema"
+            alt="Pantalla de inicio de AUTOMEK con los avisos del día: turno sin confirmar, orden demorada, deudas pendientes de cobro, stock bajo y vehículo listo para entregar"
+            className="mx-auto max-w-[460px] md:max-w-none"
+            marco="md:rounded-2xl"
+            prioridad
+          />
+          {/* Detalle superpuesto: el saldo de una orden */}
+          <div aria-hidden="true" className="absolute -bottom-8 -right-6 hidden w-[232px] overflow-hidden rounded-xl border border-white/15 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.95)] xl:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={pagos.src} width={pagos.width} height={pagos.height} alt="" loading="lazy" className="h-auto w-full" />
           </div>
-          <figcaption className="mt-3 text-center text-[13px] text-carbon-300">Pantalla real del sistema con datos de ejemplo.</figcaption>
-          <p className="mt-1 text-center lg:hidden">
-            <a href="#precio" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-400 underline-offset-4 hover:underline">
-              Precio publicado. Ver qué incluye
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </p>
-        </figure>
+        </div>
+        <p className="mt-3 text-center text-[13px] text-carbon-300 lg:text-left">Pantalla real de AUTOMEK, con datos de ejemplo.</p>
       </div>
     </div>
   );
