@@ -15,6 +15,14 @@ body {
   @apply border-carbon-700;
 }
 
+/* Mientras el aviso de cookies está abierto, la página reserva su alto al final para que nada quede tapado */
+html[data-consentimiento] body {
+  padding-bottom: var(--aviso-alto, 0px);
+}
+html[data-consentimiento] {
+  scroll-padding-bottom: var(--aviso-alto, 0px);
+}
+
 /* El aviso de consentimiento ocupa el lugar de la barra de contacto del celular */
 html[data-consentimiento] [data-sticky-cta] {
   display: none;

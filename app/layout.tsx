@@ -16,8 +16,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={`${inter.variable} ${archivo.variable} dark`}>
       <body className="font-sans">
-        {children}
+        {/* Primero en el orden del teclado y de los lectores de pantalla; se dibuja fijo al pie */}
         <Medicion />
+        {children}
       </body>
     </html>
   );

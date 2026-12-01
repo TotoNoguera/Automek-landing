@@ -15,6 +15,7 @@ import {
   guardarDecision,
   leerDecision,
   puedeCargarBiblioteca,
+  referenteLimpio,
   rutaMedible,
   type Decision,
   type Fbq,
@@ -40,6 +41,12 @@ const leer = () => {
   }
 };
 
+/** Meta lee document.referrer: se reemplaza por el sitio de origen, sin ruta ni parámetros. */
+function limitarReferente() {
+  const limpio = referenteLimpio(document.referrer);
+  Object.defineProperty(document, "referrer", { configurable: true, get: () => limpio });
+}
+
 /** Retira el permiso: avisa a Meta, borra sus cookies de este dominio y recarga para quitar su código. */
 function retirar() {
   window.fbq?.("consent", "revoke");
@@ -62,13 +69,18 @@ export function Medicion() {
   const [reabierto, setReabierto] = useState(false);
   const [cargar, setCargar] = useState(false);
   const midiendo = useRef(false);
+  // Quién abrió las preferencias, para devolverle el foco al cerrarlas
+  const quienAbrio = useRef<HTMLElement | null>(null);
 
   const medir = MODO !== "apagado" && decision === "aceptado" && rutaMedible(ruta);
 
   useEffect(() => {
     if (MODO === "apagado") return;
     setDecision(leer());
-    const abrir = () => setReabierto(true);
+    const abrir = () => {
+      quienAbrio.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setReabierto(true);
+    };
     // La elección hecha en otra pestaña vale también en esta
     const otraPestana = (e: StorageEvent) => {
       if (e.key !== CLAVE_CONSENTIMIENTO && e.key !== null) return;
@@ -89,6 +101,7 @@ export function Medicion() {
     if (!medir || !PIXEL) return;
     const limpia = direccionLimpia(location.href);
     if (limpia !== location.href) history.replaceState(history.state, "", limpia);
+    limitarReferente();
     medidor ??= crearMedidor(crearCola(window), PIXEL.id);
     midiendo.current = true;
     medidor.pagina(ruta);
@@ -112,6 +125,12 @@ export function Medicion() {
     };
   }, [medir]);
 
+  const devolverFoco = useCallback(() => {
+    const destino = quienAbrio.current;
+    quienAbrio.current = null;
+    if (destino?.isConnected) requestAnimationFrame(() => destino.focus());
+  }, []);
+
   const elegir = useCallback((nueva: Decision) => {
     try {
       localStorage.setItem(CLAVE_CONSENTIMIENTO, guardarDecision(nueva));
@@ -120,8 +139,11 @@ export function Medicion() {
     }
     setReabierto(false);
     if (nueva === "rechazado" && midiendo.current) retirar();
-    else setDecision(nueva);
-  }, []);
+    else {
+      setDecision(nueva);
+      devolverFoco();
+    }
+  }, [devolverFoco]);
 
   if (MODO === "apagado" || decision === undefined) return null;
 
@@ -132,7 +154,15 @@ export function Medicion() {
           actual={decision}
           revision={MODO === "revision"}
           alElegir={elegir}
-          alCerrar={reabierto && decision !== null ? () => setReabierto(false) : undefined}
+          reabierto={reabierto}
+          alCerrar={
+            reabierto && decision !== null
+              ? () => {
+                  setReabierto(false);
+                  devolverFoco();
+                }
+              : undefined
+          }
         />
       )}
       {cargar && <Script id="meta-pixel" src={URL_BIBLIOTECA} strategy="afterInteractive" />}

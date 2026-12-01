@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SITE_URL, WHATSAPP_NUMBER } from "@/lib/landing";
-import { MODO } from "@/lib/medicion";
+import { ID_SECCION_PRIVACIDAD, MODO, NOMBRE_PREFERENCIAS } from "@/lib/medicion";
 import { BotonPreferencias } from "@/components/medicion/BotonPreferencias";
 import { Brand } from "@/components/landing/primitives";
 
@@ -60,7 +60,8 @@ export default function PrivacidadPage() {
             </p>
           </section>
         )}
-        <section>
+        {/* El ancla solo existe cuando la medición está habilitada: con ella apagada la página queda como la aprobada */}
+        <section id={MODO === "apagado" ? undefined : ID_SECCION_PRIVACIDAD} className="scroll-mt-6">
           <h2 className="font-semibold text-white">Medición y cookies</h2>
           {MODO === "apagado" ? (
             <p className="mt-1">Este sitio comercial no tiene activadas herramientas de publicidad ni de analítica de terceros.</p>
@@ -69,20 +70,37 @@ export default function PrivacidadPage() {
             <>
               {MODO === "revision" && <p className="mt-1 font-semibold text-amber-400">Texto propuesto, pendiente de aprobación.</p>}
               <p className="mt-1">
-                Este sitio puede usar el Pixel de Meta para medir las visitas y los clics en los botones de WhatsApp, y para
-                evaluar y dirigir la publicidad de AUTOMEK en los servicios de Meta. Solo se activa si lo aceptás en el aviso
-                del sitio.
+                Este sitio puede usar el Pixel de Meta. Es una herramienta de Meta, la empresa de Facebook, Instagram y
+                WhatsApp, que sirve para saber cuántas personas visitan el sitio y tocan los botones de WhatsApp, y así medir
+                y mejorar las campañas de publicidad de AUTOMEK en Facebook e Instagram. Solo se activa si lo aceptás en el
+                aviso. Si no aceptás, el Pixel no se activa y no se envían datos mediante esa herramienta.
               </p>
               <p className="mt-3">
-                Si lo aceptás, Meta recibe datos como la dirección de la página, de dónde llegaste, el botón que tocaste, tu
-                dirección IP y datos de tu navegador. Puede usar cookies, como _fbp y _fbc, y relacionar esa información con
-                tu cuenta según sus propias políticas. AUTOMEK no incluye en esos eventos tu nombre, tu teléfono ni lo que
-                escribís.
+                Si aceptás, Meta recibe qué página del sitio viste, el sitio desde el que llegaste, qué botón de contacto
+                tocaste, tu dirección IP y datos de tu navegador y dispositivo. El Pixel también usa cookies de Meta
+                (llamadas _fbp y _fbc) que le permiten reconocer tu navegador. Si tenés cuenta de Facebook o Instagram, Meta
+                puede relacionar tu visita con ella. Lo que Meta haga con esa información se rige por sus propias políticas.
               </p>
               <p className="mt-3">
-                El sitio guarda tu elección en tu navegador. Podés cambiarla cuando quieras en «Preferencias de seguimiento».
-                Al retirar el permiso, el sitio deja de medir y borra las cookies del Pixel en este sitio; eso no elimina lo
-                que Meta ya haya recibido.
+                AUTOMEK no le envía a Meta, mediante el Pixel, tu nombre, tu teléfono ni lo que escribas en WhatsApp. Este
+                sitio no tiene formularios.
+              </p>
+              <p className="mt-3">
+                Rechazar no limita nada: podés recorrer el sitio, ver el precio y tocar los botones de WhatsApp igual, y no
+                hace falta aceptar para pedir una demostración.
+              </p>
+              <p className="mt-3">
+                Podés cambiar o retirar tu elección cuando quieras en «{NOMBRE_PREFERENCIAS}», al pie de cualquier página. Si
+                retirás el permiso, el sitio deja de medir tu visita y borra las cookies de Meta de este sitio. Eso no
+                elimina lo que Meta ya haya recibido.
+              </p>
+              <p className="mt-3">
+                Tu elección se guarda en tu navegador, no en una cookie. Si borrás los datos del sitio, te lo vamos a
+                preguntar de nuevo.
+              </p>
+              <p className="mt-3">
+                Si tocás un botón de WhatsApp, la conversación se hace en WhatsApp, que también es de Meta y trata tus datos
+                según sus propias políticas, aunque hayas rechazado el Pixel.
               </p>
               <BotonPreferencias className="mt-3 min-h-11 text-brand-400 underline underline-offset-4" />
             </>
