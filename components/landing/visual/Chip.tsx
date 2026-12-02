@@ -14,7 +14,7 @@ const TONOS: Record<TonoChip, string> = {
  * Luz de tablero: una alerta o un estado como los que muestra el sistema. El texto es el del propio sistema
  * (las capturas lo muestran), nunca un dato inventado.
  */
-export function Chip({ tono, children, className, style, icono = "auto" }: { tono: TonoChip; children: React.ReactNode; className?: string; style?: React.CSSProperties; icono?: "auto" | "ninguno" }) {
+export function Chip({ tono, children, className, style, icono = "auto" }: { tono: TonoChip; children: React.ReactNode; className?: string; style?: React.CSSProperties; icono?: "auto" | "ninguno" | "desde-lg" }) {
   const Icono = tono === "verde" ? CircleCheck : TriangleAlert;
   return (
     <span
@@ -25,7 +25,7 @@ export function Chip({ tono, children, className, style, icono = "auto" }: { ton
         className
       )}
     >
-      {icono === "auto" && <Icono className="h-4 w-4 shrink-0" aria-hidden="true" />}
+      {icono !== "ninguno" && <Icono className={cn("h-4 w-4 shrink-0", icono === "desde-lg" && "hidden lg:block")} aria-hidden="true" />}
       <span>{children}</span>
     </span>
   );
