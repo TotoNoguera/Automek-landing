@@ -17,7 +17,7 @@ import { WhatsAppCta } from "@/components/landing/primitives";
 const title = "AUTOMEK — Sistema de gestión para talleres mecánicos";
 const description =
   "Mirá qué auto está listo, quién te debe, cuánto entró y qué repuesto reponer. Sistema de gestión para talleres mecánicos.";
-const ogImage = { url: "/landing/og.jpg", width: 1200, height: 630, alt: "AUTOMEK: sabé qué auto está listo, quién te debe y cuánto entró" };
+const ogImage = { url: "/landing/og.jpg", width: 1200, height: 630, alt: "AUTOMEK: todo tu taller, bajo control. Sistema de gestión para talleres mecánicos" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
