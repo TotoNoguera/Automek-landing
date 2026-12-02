@@ -1,12 +1,10 @@
 import { ArrowDown } from "lucide-react";
 import inicio from "@/public/landing/esc-inicio.webp";
 import telInicio from "@/public/landing/tel-inicio-hero.webp";
-import { PENDIENTES } from "@/lib/contenido";
 import { cn } from "@/lib/utils";
 import { Chip } from "./visual/Chip";
 import { Medidor } from "./visual/Medidor";
 import { Telefono } from "./visual/Telefono";
-import { WhatsAppCta, WhatsAppPending } from "./primitives";
 import styles from "./landing.module.css";
 
 /** Luces compactas en celular (se apoyan en el borde del teléfono, no sobre los avisos) y de tamaño normal en escritorio */
@@ -35,7 +33,7 @@ export function Hero() {
         </div>
 
         {/* El tablero: arco de instrumentos, celular real y alertas del sistema */}
-        <div className="relative h-[clamp(310px,calc(100svh_-_350px),520px)] sm:h-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[720px] xl:h-[740px]">
+        <div className="relative h-[clamp(330px,calc(100svh_-_302px),560px)] sm:h-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[720px] xl:h-[740px]">
           <Medidor className="pointer-events-none absolute left-1/2 top-[-6px] w-[470px] max-w-none -translate-x-1/2 sm:top-[-4px] sm:w-[540px] lg:left-[62%] lg:top-[-14px] lg:w-[780px]" />
 
           {/* En escritorio, la pantalla completa detrás del celular */}
@@ -81,21 +79,16 @@ export function Hero() {
             AUTOMEK junta turnos, presupuestos, órdenes, cobros, caja y stock en un solo lugar. Abrís el inicio y sabés qué autos están listos, quién te debe y cuánto entró.
           </p>
 
-          <div id="portada-acciones" className="mt-4 flex flex-col gap-0.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-6">
-            <WhatsAppCta context="hero" className="whitespace-nowrap max-[359px]:gap-1.5 max-[359px]:px-2 max-[359px]:text-[15px]" />
+          {/* El pedido de demo ya está en la barra superior: acá solo se invita a seguir mirando */}
+          <div id="portada-acciones" className="mt-2 sm:mt-5">
             <a
               href="#solucion"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md px-2 text-[15px] font-semibold text-brand-400 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:whitespace-nowrap"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md py-1 text-base font-semibold text-brand-400 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             >
               Ver cómo funciona
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-          <WhatsAppPending className="mt-2" />
-          <p className="mt-1 text-[13px] leading-snug text-carbon-300 sm:mt-3 sm:text-sm">
-            Se abre WhatsApp con el mensaje escrito. No se envía hasta que vos lo mandes.
-            {PENDIENTES.demo && <> {PENDIENTES.demo}</>}
-          </p>
         </div>
       </div>
     </div>
