@@ -83,7 +83,7 @@ export function Pricing() {
         )}
 
         <div className="mt-9 flex flex-col items-center">
-          <WhatsAppCta context="precio" className="w-full sm:w-auto sm:px-10" fallback={{ href: "#preguntas", label: "Ver preguntas frecuentes" }} />
+          <WhatsAppCta context="precio" label="Quiero ver una demo" className="w-full sm:w-auto sm:px-10" fallback={{ href: "#preguntas", label: "Ver preguntas frecuentes" }} />
           <WhatsAppPending className="mt-3" />
         </div>
       </div>

@@ -50,7 +50,7 @@ export default function LandingPage() {
       <LandingFooter />
       {whatsAppHref("barra") && (
         <StickyCta>
-          <WhatsAppCta context="barra" label="Pedir demo" className="min-h-12 w-full" />
+          <WhatsAppCta context="barra" label="Coordinar demo" className="min-h-12 w-full" />
         </StickyCta>
       )}
     </>

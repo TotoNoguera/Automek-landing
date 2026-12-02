@@ -21,7 +21,7 @@ export function FinalCta() {
           <p className="text-pretty text-lg leading-relaxed text-sky-50">
             Un saldo que no cierra, un auto que vuelve o presupuestos sin ordenar. Contá cómo lo manejás hoy y miralo en AUTOMEK.
           </p>
-          <WhatsAppCta context="final" variante="blanco" className="mt-6 w-full sm:w-auto sm:px-9" />
+          <WhatsAppCta context="final" label="Coordinar mi demo" variante="blanco" className="mt-6 w-full sm:w-auto sm:px-9" />
           <WhatsAppPending className="mt-3 text-sky-100" />
           <p className="mt-3 text-sm text-sky-100">Se abre WhatsApp. El mensaje no se envía hasta que vos lo mandes.</p>
         </div>
