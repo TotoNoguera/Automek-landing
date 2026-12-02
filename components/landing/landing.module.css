@@ -56,3 +56,43 @@
   from { opacity: 0.35; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---- Iteración 2: tablero ---- */
+.aguja {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+  transform: rotate(122deg);
+}
+.punto {
+  box-shadow: 0 0 0 4px rgb(14 165 233 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aguja {
+    animation: barrido 2.4s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .flotar {
+    animation: flotar 6s ease-in-out infinite;
+  }
+  .aparece {
+    animation: aparece 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  .punto {
+    animation: latido 2.2s ease-in-out infinite;
+  }
+}
+@keyframes barrido {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(122deg); }
+}
+@keyframes flotar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 4px rgb(14 165 233 / 0.45); }
+  50% { box-shadow: 0 0 0 9px rgb(14 165 233 / 0.12); }
+}

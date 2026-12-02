@@ -97,9 +97,9 @@ const FONDOS: Record<Tono, string> = {
 };
 
 /** Sección con aire propio: más compacta en celular, más amplia en escritorio. Alterna fondos oscuros, de papel y de marca. */
-export function Section({ id, tono, className, children }: { id?: string; tono?: Tono; className?: string; children: React.ReactNode }) {
+export function Section({ id, tono, className, children, diferido = true }: { id?: string; tono?: Tono; className?: string; children: React.ReactNode; diferido?: boolean }) {
   return (
-    <section id={id} className={cn("scroll-mt-16 px-5 py-14 sm:px-8 sm:py-20 lg:py-28", tono && FONDOS[tono], className)}>
+    <section id={id} className={cn("scroll-mt-16 px-5 py-14 sm:px-8 sm:py-20 lg:py-28", diferido && "[content-visibility:auto] [contain-intrinsic-size:auto_900px]", tono && FONDOS[tono], className)}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );

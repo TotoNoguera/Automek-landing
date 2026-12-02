@@ -9,15 +9,19 @@ import escPresupuestos from "@/public/landing/esc-presupuestos.webp";
 import escOrdenes from "@/public/landing/esc-ordenes.webp";
 import escHistorial from "@/public/landing/esc-historial.webp";
 import escStock from "@/public/landing/esc-stock.webp";
-import turnos from "@/public/landing/v3-turnos-hoy.webp";
-import presupuesto from "@/public/landing/v3-presupuesto-orden.webp";
-import orden from "@/public/landing/v3-orden.webp";
-import historial from "@/public/landing/v3-historial.webp";
-import stock from "@/public/landing/v3-stock-bajo.webp";
-import celular from "@/public/landing/v3-inicio-celular.webp";
+import telInicio from "@/public/landing/tel-inicio.webp";
+import telAgenda from "@/public/landing/tel-agenda.webp";
+import telPresupuesto from "@/public/landing/tel-presupuesto.webp";
+import telOrden from "@/public/landing/tel-orden.webp";
+import telHistorial from "@/public/landing/tel-historial.webp";
+import telStock from "@/public/landing/tel-stock.webp";
 import { cn } from "@/lib/utils";
-import { Pantalla } from "./Pantalla";
+import { Chip, type TonoChip } from "./visual/Chip";
+import { Telefono } from "./visual/Telefono";
 import { Etiqueta, type Eje } from "./primitives";
+import styles from "./landing.module.css";
+
+type ChipVista = { tono: TonoChip; texto: string; icono?: "auto" | "ninguno"; clase: string };
 
 type Vista = {
   id: string;
@@ -26,12 +30,17 @@ type Vista = {
   pregunta: string;
   texto: string;
   puntos: string[];
-  movil: StaticImageData;
-  escritorio: StaticImageData;
+  tel: StaticImageData;
+  esc: StaticImageData;
   alt: string;
+  /** Los textos de las luces son los del propio sistema: se ven en las capturas */
+  chips: ChipVista[];
 };
 
-/** Cada captura responde una pregunta que hoy el dueño contesta de memoria. Los ids de las vistas son anclas de la medición: no cambiarlos. */
+const A = "left-[-4px] top-[118px] lg:left-[1%] lg:top-[110px]";
+const B = "right-[-4px] top-[268px] lg:left-[5%] lg:right-auto lg:top-[330px]";
+
+/** Cada captura responde una pregunta que hoy el dueño contesta de memoria. Los ids son anclas de la medición: no cambiarlos. */
 const VISTAS: Vista[] = [
   {
     id: "inicio",
@@ -40,9 +49,13 @@ const VISTAS: Vista[] = [
     pregunta: "¿Qué tengo para hoy?",
     texto: "Al abrirlo ves lo que no puede esperar: turnos sin confirmar, órdenes demoradas, plata pendiente de cobro y stock bajo.",
     puntos: ["Autos listos para entregar", "Órdenes demoradas", "Plata pendiente de cobro"],
-    movil: celular,
-    escritorio: escInicio,
+    tel: telInicio,
+    esc: escInicio,
     alt: "Inicio de AUTOMEK con los avisos del día, cuántos turnos hay hoy, autos en el taller y listos para entregar",
+    chips: [
+      { tono: "rojo", texto: "1 orden demorada", clase: A },
+      { tono: "ambar", texto: "$ 215.000 en deudas pendientes", clase: B },
+    ],
   },
   {
     id: "agenda",
@@ -51,9 +64,13 @@ const VISTAS: Vista[] = [
     pregunta: "¿Quién viene y quién falta confirmar?",
     texto: "Los turnos por mes o por semana, con el estado de cada uno. El mensaje para confirmar queda escrito: lo revisás y lo enviás vos.",
     puntos: ["Estado de cada turno", "Seña registrada desde el turno", "Confirmación redactada"],
-    movil: turnos,
-    escritorio: escAgenda,
-    alt: "Agenda de AUTOMEK con los turnos del mes",
+    tel: telAgenda,
+    esc: escAgenda,
+    alt: "Agenda de AUTOMEK con el calendario de turnos del mes",
+    chips: [
+      { tono: "ambar", texto: "1 turno de hoy sin confirmar", clase: A },
+      { tono: "verde", texto: "Confirmado", clase: B },
+    ],
   },
   {
     id: "presupuestos",
@@ -62,9 +79,13 @@ const VISTAS: Vista[] = [
     pregunta: "¿Qué precio le pasé a cada uno?",
     texto: "Cada presupuesto queda guardado con su cliente, su auto y su estado. Filtrás los pendientes para ver cuáles siguen sin respuesta.",
     puntos: ["Pendiente, aprobado o rechazado", "Se imprime o se guarda en PDF", "El aprobado se convierte en orden"],
-    movil: presupuesto,
-    escritorio: escPresupuestos,
-    alt: "Presupuestos de AUTOMEK con cliente, vehículo, importe y estado",
+    tel: telPresupuesto,
+    esc: escPresupuestos,
+    alt: "Presupuesto aprobado en AUTOMEK con cliente, vehículo, detalle de trabajos y el botón para convertirlo en orden de trabajo",
+    chips: [
+      { tono: "ambar", texto: "Pendiente", icono: "ninguno", clase: A },
+      { tono: "verde", texto: "Aprobado", clase: B },
+    ],
   },
   {
     id: "ordenes",
@@ -73,9 +94,13 @@ const VISTAS: Vista[] = [
     pregunta: "¿En qué está cada trabajo?",
     texto: "Todas las órdenes con su estado. Adentro: motivo, diagnóstico, kilometraje, trabajos y pagos.",
     puntos: ["De aprobada a entregada", "Búsqueda por cliente o patente", "Aviso de auto listo redactado"],
-    movil: orden,
-    escritorio: escOrdenes,
-    alt: "Órdenes de trabajo de AUTOMEK con cliente, patente, motivo, total y estado",
+    tel: telOrden,
+    esc: escOrdenes,
+    alt: "Orden de trabajo en AUTOMEK con cliente, vehículo, estado, motivo de ingreso, kilometraje y diagnóstico",
+    chips: [
+      { tono: "ambar", texto: "En proceso", icono: "ninguno", clase: A },
+      { tono: "azul", texto: "1 vehículo listo para entregar", clase: B },
+    ],
   },
   {
     id: "clientes",
@@ -84,9 +109,13 @@ const VISTAS: Vista[] = [
     pregunta: "¿Qué le hicimos la otra vez?",
     texto: "Cada cliente con sus vehículos. Abrís el historial por patente y ves lo que se le hizo, cuándo y con qué kilometraje.",
     puntos: ["Trabajos y diagnóstico de cada visita", "Kilometraje registrado", "Presupuestos y turnos del auto"],
-    movil: historial,
-    escritorio: escHistorial,
+    tel: telHistorial,
+    esc: escHistorial,
     alt: "Historial de un vehículo en AUTOMEK con kilometraje, órdenes anteriores, diagnóstico y trabajos",
+    chips: [
+      { tono: "azul", texto: "Historial: AD318QL", icono: "ninguno", clase: A },
+      { tono: "verde", texto: "4 trabajos realizados", icono: "ninguno", clase: B },
+    ],
   },
   {
     id: "stock",
@@ -95,11 +124,22 @@ const VISTAS: Vista[] = [
     pregunta: "¿Qué repuesto me va a faltar?",
     texto: "Le ponés un mínimo a cada producto y el inicio te marca cuáles llegaron. También ves costo, precio y margen.",
     puntos: ["Mínimo por producto", "Carga de compras e historial", "Descuento desde la orden en proceso"],
-    movil: stock,
-    escritorio: escStock,
+    tel: telStock,
+    esc: escStock,
     alt: "Productos de AUTOMEK con stock, mínimo, costo, precio y margen",
+    chips: [
+      { tono: "ambar", texto: "2 productos con stock bajo", clase: A },
+      { tono: "ambar", texto: "Filtro de aire: 3 u. / mín. 5", icono: "ninguno", clase: B },
+    ],
   },
 ];
+
+/** Cada eje tiene su bloque de color pleno */
+const PANEL: Record<Eje, string> = {
+  plata: "bg-[radial-gradient(120%_90%_at_50%_0%,#38bdf8_0%,#0369a1_46%,#082f49_100%)]",
+  tiempo: "bg-[radial-gradient(120%_90%_at_50%_0%,#fbbf24_0%,#d97706_44%,#7c2d12_100%)]",
+  tranquilidad: "bg-[radial-gradient(120%_90%_at_50%_0%,#34d399_0%,#059669_44%,#064e3b_100%)]",
+};
 
 export function Explorer() {
   const [activa, setActiva] = useState(0);
@@ -182,8 +222,8 @@ export function Explorer() {
           hidden={conPestanas && activa !== i}
           className="pt-7 lg:pt-10"
         >
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)] lg:items-center lg:gap-14">
-            <div className="lg:order-1">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)] lg:items-center lg:gap-10">
+            <div>
               <Etiqueta eje={v.eje} tono="claro" />
               <h3 className="titular mt-2 text-[1.65rem] leading-[1.12] text-carbon-950 sm:text-[2.1rem]">{v.pregunta}</h3>
               <p className="mt-3 text-pretty text-[17px] leading-relaxed text-slate-700">{v.texto}</p>
@@ -197,14 +237,28 @@ export function Explorer() {
               </ul>
             </div>
 
-            <Pantalla
-              movil={v.movil}
-              escritorio={v.escritorio}
-              titulo={v.corto}
-              alt={v.alt}
-              className="mx-auto w-full max-w-[420px] md:max-w-none lg:order-2"
-              marco="md:rounded-2xl shadow-[0_40px_80px_-40px_rgb(8_9_11/0.55)]"
-            />
+            {/* Bloque de color pleno: el celular sobresale, con la pantalla real y las luces del sistema alrededor */}
+            <div className={cn("relative overflow-hidden rounded-[2rem] px-4 pt-7 shadow-[0_24px_44px_-28px_rgb(8_9_11/0.6)] sm:px-8 lg:px-10", PANEL[v.eje])}>
+              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.22),transparent)]" />
+              <div className="relative mx-auto h-[535px] max-w-[420px] lg:h-[560px] lg:max-w-none">
+                <div className="absolute left-[3%] top-6 hidden w-[80%] lg:block">
+                  <div className="overflow-hidden rounded-2xl border border-white/20 bg-carbon-950 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={v.esc.src} width={v.esc.width} height={v.esc.height} alt="" loading="lazy" className="block h-auto w-full" />
+                  </div>
+                </div>
+                <div className={cn("absolute left-1/2 top-0 w-[232px] -translate-x-1/2 lg:left-auto lg:right-[2%] lg:top-12 lg:w-[232px] lg:translate-x-0", styles.flotar)}>
+                  <div className="rotate-[2deg]">
+                    <Telefono img={v.tel} titulo={v.corto} alt={v.alt} />
+                  </div>
+                </div>
+                {v.chips.map((c, k) => (
+                  <Chip key={k} tono={c.tono} icono={c.icono} className={cn("absolute", c.clase)}>
+                    {c.texto}
+                  </Chip>
+                ))}
+              </div>
+            </div>
           </div>
 
           {conPestanas && i < VISTAS.length - 1 && (

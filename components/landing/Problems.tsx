@@ -1,41 +1,44 @@
 import { cn } from "@/lib/utils";
-import { Etiqueta, Section, titulo2, type Eje } from "./primitives";
+import { NotaCalculadora, NotaCalendario, NotaCuaderno, NotaPostit, NotaTicket, NotaWhatsApp } from "./visual/Notas";
+import { Section, titulo2 } from "./primitives";
 import styles from "./landing.module.css";
 
-/** Frases en primera persona: lo que piensa un dueño de taller. Son situaciones de todos los días, no testimonios. */
-const PENSAMIENTOS: Array<{ eje: Eje; texto: string }> = [
-  { eje: "plata", texto: "¿Cuánto quedó este mes? No sé." },
-  { eje: "plata", texto: "Me deben plata, pero no sé quién ni cuánto." },
-  { eje: "tiempo", texto: "Estaba en algún mensaje. O en un papel." },
-  { eje: "tranquilidad", texto: "¿Qué auto tenía pendiente? Se me quedó en la cabeza." },
-  { eje: "tiempo", texto: "Me paso el día acomodando cosas en vez de trabajar." },
+/** Para quien usa lector de pantalla: lo que muestra el escritorio, dicho en palabras. */
+const SITUACIONES = [
+  "¿Cuánto quedó este mes? No sé.",
+  "Me deben plata, pero no sé quién ni cuánto.",
+  "Estaba en algún mensaje. O en un papel.",
+  "¿Qué auto tenía pendiente? Se me quedó en la cabeza.",
+  "Me paso el día acomodando cosas en vez de trabajar.",
 ];
 
+/** El escritorio de un taller: papeles, mensajes y números sueltos. Cada objeto es una situación real, dibujada. */
 export function Problems() {
   return (
-    <Section id="problemas" tono="claro">
-      <div className="grid gap-9 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className={cn(titulo2, "text-carbon-950")}>No es falta de ganas. Es que el taller entero depende de tu memoria.</h2>
-          <p className="mt-4 text-pretty text-[17px] leading-relaxed text-slate-600 sm:text-lg">
-            Si alguna de estas frases es tuya, esto es para vos.
-          </p>
-        </div>
+    <Section id="problemas" tono="claro" className="overflow-hidden" diferido={false}>
+      <h2 className={cn(titulo2, "max-w-3xl text-carbon-950 lg:text-[3.4rem]")}>Todo esto vive en tu cabeza.</h2>
+      <p className="mt-4 max-w-xl text-pretty text-[17px] leading-relaxed text-slate-600 sm:text-lg">
+        Papeles, mensajes, números sueltos y cosas que no podés olvidarte. Si alguna de estas es tuya, esto es para vos.
+      </p>
 
-        <div>
-          <ul className="border-t border-carbon-950/15">
-            {PENSAMIENTOS.map((p) => (
-              <li key={p.texto} className={cn("border-b border-carbon-950/15 py-5 sm:py-7", styles.reveal)}>
-                <Etiqueta eje={p.eje} tono="claro" />
-                <p className="titular mt-2 text-[1.4rem] leading-[1.2] text-carbon-950 sm:text-[1.9rem]">“{p.texto}”</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-7 max-w-md text-pretty text-lg leading-snug text-slate-700 sm:text-xl">
-            El taller funciona, pero porque <strong className="font-bold text-carbon-950">vos te acordás de todo</strong>. Y eso cansa.
-          </p>
-        </div>
+      <ul className="sr-only">
+        {SITUACIONES.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+
+      <div aria-hidden="true" className={cn("mx-auto mt-12 grid max-w-md grid-cols-2 gap-x-4 gap-y-9 sm:max-w-2xl sm:gap-x-6 lg:mt-16 lg:max-w-5xl lg:grid-cols-12 lg:gap-y-10", styles.reveal)}>
+        <NotaWhatsApp className="col-span-2 -rotate-1 lg:col-span-5" />
+        <NotaCuaderno className="-rotate-2 lg:col-span-4 lg:mt-10 lg:rotate-1" />
+        <NotaPostit className="mt-10 rotate-3 lg:col-span-3 lg:mt-0 lg:-rotate-2" />
+        <NotaCalculadora className="rotate-2 lg:col-span-3 lg:-mt-4" />
+        <NotaTicket className="mt-6 -rotate-2 lg:col-span-3 lg:mt-8 lg:rotate-2" />
+        <NotaCalendario className="col-span-2 mx-auto w-3/5 rotate-[-2deg] sm:w-2/5 lg:col-span-3 lg:mx-0 lg:w-full lg:rotate-3" />
       </div>
+
+      <p className="mt-14 max-w-2xl text-pretty text-[1.55rem] font-semibold leading-snug text-carbon-950 sm:text-[2rem]">
+        El taller funciona, pero porque <span className="underline decoration-amber-500 decoration-[5px] underline-offset-[6px]">vos te acordás de todo</span>. Y eso cansa.
+      </p>
     </Section>
   );
 }

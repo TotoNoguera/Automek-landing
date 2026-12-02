@@ -38,17 +38,21 @@ export function Trust() {
           <h2 className={cn(titulo2, "text-white")}>No te dejamos solo con un sistema nuevo.</h2>
           <p className="mt-4 text-pretty text-[17px] leading-relaxed text-carbon-200 sm:text-lg">Primero lo ves. Después decidís.</p>
 
-          <ol className="mt-8 border-t border-white/15">
+          {/* Un camino: cada paso es una señal sobre la ruta */}
+          <ol className="relative mt-9 pl-[3.75rem]">
+            <span aria-hidden="true" className="absolute bottom-3 left-[17px] top-3 w-3.5 rounded-full bg-carbon-950 ring-1 ring-white/10" />
+            <span aria-hidden="true" className="absolute bottom-5 left-[23px] top-5 w-[2px] bg-[repeating-linear-gradient(to_bottom,#fbbf24_0_14px,transparent_14px_28px)]" />
             {pasos.map((p, i) => (
-              <li key={p.titulo} className="grid grid-cols-[auto_1fr] gap-x-5 border-b border-white/15 py-6">
-                <span aria-hidden="true" className="titular text-[2.2rem] leading-none tabular-nums text-brand-400">
+              <li key={p.titulo} className="relative pb-10 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  className="titular absolute -left-[3.75rem] top-0 flex h-[48px] w-[48px] items-center justify-center rounded-xl border-2 border-white bg-brand-600 text-[1.4rem] font-extrabold text-white shadow-[0_12px_26px_-10px_rgb(14_165_233/0.9)] ring-[5px] ring-carbon-900"
+                >
                   {i + 1}
                 </span>
-                <div>
-                  <h3 className="titular text-xl text-white">{p.titulo}</h3>
-                  <p className="mt-1.5 text-[17px] leading-relaxed text-carbon-200">{p.texto}</p>
-                  {p.detalle && <p className="mt-2 text-sm leading-relaxed text-carbon-300">{p.detalle}</p>}
-                </div>
+                <h3 className="titular pt-1 text-xl text-white sm:text-2xl">{p.titulo}</h3>
+                <p className="mt-1.5 text-[17px] leading-relaxed text-carbon-200">{p.texto}</p>
+                {p.detalle && <p className="mt-2 text-sm leading-relaxed text-carbon-300">{p.detalle}</p>}
               </li>
             ))}
           </ol>

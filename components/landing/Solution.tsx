@@ -1,64 +1,32 @@
-import { cn } from "@/lib/utils";
+import { Comparador } from "./Comparador";
 import { Etiqueta, Section, SectionHeading, type Eje } from "./primitives";
-import styles from "./landing.module.css";
 
-/** Cada fila es una pregunta de todos los días, cómo se resuelve hoy y cómo se resuelve con el sistema. Todo verificado contra el sistema real. */
-const CAMBIOS: Array<{ eje: Eje; pregunta: string; antes: string; ahora: string }> = [
-  { eje: "plata", pregunta: "¿Cuánto quedó?", antes: "Sumar a mano.", ahora: "La Caja muestra el saldo, lo que entró y lo que salió." },
-  {
-    eje: "plata",
-    pregunta: "¿Quién me debe?",
-    antes: "Un renglón perdido en un cuaderno.",
-    ahora: "Cada orden muestra total, pagado y pendiente. Deudas los junta.",
-  },
-  { eje: "tiempo", pregunta: "¿Dónde estaba ese dato?", antes: "Buscar entre papeles y chats.", ahora: "Un buscador por cliente, patente u orden." },
-  {
-    eje: "tiempo",
-    pregunta: "¿Qué se le hizo a este auto?",
-    antes: "Acordarte, o ir a revisar el cuaderno.",
-    ahora: "El historial del vehículo, con cada orden y su kilometraje.",
-  },
-  {
-    eje: "tranquilidad",
-    pregunta: "¿Qué tengo pendiente?",
-    antes: "Todo en la memoria.",
-    ahora: "El inicio marca turnos sin confirmar, órdenes demoradas y stock bajo.",
-  },
+/** Qué cambia en cada eje. Todo verificado contra el sistema real. */
+const EJES: Array<{ eje: Eje; titulo: string; texto: string }> = [
+  { eje: "plata", titulo: "La plata, a la vista", texto: "La Caja muestra el saldo y lo que entró y salió. Cada orden muestra total, pagado y pendiente, y Deudas junta lo que falta cobrar." },
+  { eje: "tiempo", titulo: "Menos tiempo buscando", texto: "Un buscador por cliente, patente u orden, y el historial de cada vehículo con sus trabajos y su kilometraje." },
+  { eje: "tranquilidad", titulo: "Sin acordarte de todo", texto: "El inicio marca los turnos sin confirmar, las órdenes demoradas, la plata pendiente de cobro y el stock bajo." },
 ];
 
 export function Solution() {
   return (
-    <Section id="solucion" tono="oscuro" className="border-y border-white/5 bg-carbon-900">
+    <Section id="solucion" tono="oscuro" className="overflow-hidden border-y border-white/5 bg-carbon-900" diferido={false}>
       <SectionHeading title="Lo que estaba en tu cabeza, a la vista.">
-        AUTOMEK junta en un solo lugar lo que hoy está repartido entre papeles, mensajes y tu memoria.
+        Mové el cursor, o el dedo: de un lado, el escritorio de hoy. Del otro, el tablero de AUTOMEK.
       </SectionHeading>
 
-      <div className="mt-10 lg:mt-14">
-        {/* Encabezados de columna: solo en escritorio */}
-        <div aria-hidden="true" className="hidden gap-8 border-b border-white/15 pb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-carbon-400 lg:grid lg:grid-cols-[1.05fr_1fr_1.4fr]">
-          <span>La pregunta</span>
-          <span>Hoy</span>
-          <span className="text-brand-400">Con AUTOMEK</span>
-        </div>
+      <div className="mt-9 lg:mt-12">
+        <Comparador />
+      </div>
 
-        <ol>
-          {CAMBIOS.map((c) => (
-            <li key={c.pregunta} className={cn("border-b border-white/10 py-6 lg:grid lg:grid-cols-[1.05fr_1fr_1.4fr] lg:gap-8 lg:py-8", styles.reveal)}>
-              <div>
-                <Etiqueta eje={c.eje} />
-                <h3 className="titular mt-1.5 text-[1.35rem] leading-tight text-white sm:text-2xl">{c.pregunta}</h3>
-              </div>
-              <p className="mt-3 text-[15px] leading-relaxed text-carbon-300 lg:mt-1 lg:text-base">
-                <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-carbon-400 lg:hidden">Hoy</span>
-                {c.antes}
-              </p>
-              <p className="mt-3 border-l-2 border-brand-400 pl-4 text-[17px] leading-snug text-white lg:mt-1 lg:text-lg">
-                <span className="mb-0.5 block text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-400 lg:hidden">Con AUTOMEK</span>
-                {c.ahora}
-              </p>
-            </li>
-          ))}
-        </ol>
+      <div className="mt-12 grid gap-9 lg:mt-16 lg:grid-cols-3 lg:gap-10">
+        {EJES.map((e) => (
+          <div key={e.eje} className="border-t-2 border-white/20 pt-5">
+            <Etiqueta eje={e.eje} />
+            <h3 className="titular mt-2 text-[1.5rem] leading-tight text-white sm:text-[1.7rem]">{e.titulo}</h3>
+            <p className="mt-2 text-[17px] leading-relaxed text-carbon-200">{e.texto}</p>
+          </div>
+        ))}
       </div>
     </Section>
   );

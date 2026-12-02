@@ -1,15 +1,22 @@
 import { LOGIN_URL, NAV_LINKS, whatsAppHref } from "@/lib/landing";
 import { MODO } from "@/lib/medicion";
 import { BotonPreferencias } from "@/components/medicion/BotonPreferencias";
+import { CircleCheck } from "lucide-react";
 import { Brand, Section, WhatsAppCta, WhatsAppPending } from "./primitives";
+import { Medidor } from "./visual/Medidor";
 
 export function FinalCta() {
   return (
-    <Section id="contacto" tono="marca" className="border-t border-white/10">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-        <h2 className="titular text-[2.2rem] font-extrabold leading-[1.06] text-white sm:text-5xl lg:text-[3.6rem]">
-          Traé a la demo el caso que hoy te complica.
-        </h2>
+    <Section id="contacto" tono="marca" className="relative overflow-hidden border-t border-white/10">
+      <Medidor monocromo className="pointer-events-none absolute -right-28 -top-16 w-[430px] max-w-none opacity-[0.22] sm:-right-16 lg:-right-10 lg:-top-24 lg:w-[700px]" />
+      <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold uppercase tracking-[0.1em] text-emerald-800 shadow-lg">
+            <CircleCheck className="h-4 w-4" aria-hidden="true" />
+            Todo en orden
+          </p>
+          <h2 className="titular mt-5 text-[2.3rem] font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-[3.8rem]">Traé a la demo el caso que hoy te complica.</h2>
+        </div>
         <div>
           <p className="text-pretty text-lg leading-relaxed text-sky-50">
             Un saldo que no cierra, un auto que vuelve o presupuestos sin ordenar. Contá cómo lo manejás hoy y miralo en AUTOMEK.
