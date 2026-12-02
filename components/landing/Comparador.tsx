@@ -78,7 +78,7 @@ export function Comparador() {
         <div aria-hidden="true">
           <NotaWhatsApp className="absolute left-[4%] top-[14%] w-[80%] -rotate-3 sm:w-[60%]" />
           <NotaPostit className="absolute right-[5%] top-[46%] w-[42%] rotate-6 sm:w-[30%]" />
-          <NotaCuaderno className="absolute bottom-[6%] left-[5%] w-[62%] -rotate-2 sm:w-[48%]" />
+          <NotaCuaderno className="absolute bottom-[13%] left-[5%] w-[62%] -rotate-2 sm:w-[48%]" />
           <NotaCalculadora className="absolute bottom-[8%] right-[6%] hidden w-[30%] rotate-3 sm:block" />
         </div>
       </div>
@@ -108,7 +108,7 @@ export function Comparador() {
           <ChevronsLeftRight className="h-6 w-6" aria-hidden="true" />
         </span>
       </div>
-      <span className={cn("pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-carbon-950/90 px-3 py-1.5 text-[13px] font-semibold text-white shadow-lg transition-opacity duration-500", tocado.current && "opacity-0")}>
+      <span className={cn("pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-carbon-950/90 px-3 py-1.5 text-[13px] font-semibold text-white shadow-lg transition-opacity duration-500", tocado.current && "opacity-0")}>
         Arrastrá para ver el cambio
       </span>
     </div>

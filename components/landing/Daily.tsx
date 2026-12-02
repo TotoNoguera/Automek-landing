@@ -59,7 +59,7 @@ export function Daily() {
         {/* Caja y cobros */}
         <div className={cn(tile, "min-h-[270px] bg-white text-carbon-950 min-[360px]:col-span-2 lg:col-span-2")}>
           <h3 className={cn(titulo, "max-w-[58%]")}>Caja y cobros</h3>
-          <p className="mt-2 max-w-[56%] text-[15px] leading-relaxed text-slate-700">Ingresos, egresos, señas, pagos parciales y saldos pendientes.</p>
+          <p className="mt-2 max-w-[50%] text-[15px] leading-relaxed text-slate-700">Ingresos, egresos, señas, pagos parciales y saldos pendientes.</p>
           <Asoma img={telCaja} className="-bottom-28 right-4 w-[40%] rotate-[-4deg] border-carbon-950/20 sm:w-[30%] lg:w-[28%]" />
         </div>
 

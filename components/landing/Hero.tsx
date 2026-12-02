@@ -48,17 +48,17 @@ export function Hero() {
         </div>
 
         {/* Escenario: arco de instrumentos, celular real y alertas del sistema flotando */}
-        <div className="relative -mt-4 h-[560px] sm:mt-2 sm:h-[620px] lg:mt-0 lg:h-[690px]">
-          <Medidor className="pointer-events-none absolute left-1/2 top-[-34px] w-[500px] max-w-none -translate-x-1/2 sm:top-[-20px] sm:w-[580px] lg:left-[55%] lg:top-[-30px] lg:w-[640px]" />
+        <div className="relative mt-5 h-[640px] sm:mt-4 sm:h-[660px] lg:mt-0 lg:h-[690px]">
+          <Medidor className="pointer-events-none absolute left-1/2 top-[-6px] w-[500px] max-w-none -translate-x-1/2 sm:top-[-12px] sm:w-[580px] lg:left-[55%] lg:top-[-30px] lg:w-[640px]" />
 
           {/* Lo que hoy se piensa de memoria */}
-          <p aria-hidden="true" className="titular pointer-events-none absolute left-0 top-3 -rotate-6 text-[1.7rem] text-white/[0.12] sm:text-3xl">
+          <p aria-hidden="true" className="titular pointer-events-none absolute left-0 top-2 -rotate-6 text-[1.7rem] text-white/[0.12] sm:text-3xl lg:hidden">
             ¿Quién me debe?
           </p>
-          <p aria-hidden="true" className="titular pointer-events-none absolute right-0 top-24 rotate-6 text-[1.7rem] text-white/[0.12] sm:text-3xl">
+          <p aria-hidden="true" className="titular pointer-events-none absolute right-0 top-10 rotate-6 text-[1.7rem] text-white/[0.12] max-sm:hidden sm:text-3xl lg:hidden">
             ¿Cuánto quedó?
           </p>
-          <p aria-hidden="true" className="titular pointer-events-none absolute bottom-24 left-1 -rotate-3 text-[1.5rem] text-white/[0.1] sm:text-3xl">
+          <p aria-hidden="true" className="titular pointer-events-none absolute bottom-[26px] right-1 -rotate-3 text-[1.5rem] text-white/[0.1] max-sm:hidden sm:text-3xl lg:bottom-[110px] lg:left-[2%] lg:right-auto">
             ¿Ya le avisé?
           </p>
 
@@ -70,7 +70,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className={cn("absolute left-1/2 top-2 w-[236px] -translate-x-1/2 sm:w-[250px] lg:left-auto lg:right-[1%] lg:top-[150px] lg:w-[238px] lg:translate-x-0", styles.float)}>
+          <div className={cn("absolute left-1/2 top-[92px] w-[236px] -translate-x-1/2 sm:w-[250px] lg:left-auto lg:right-[1%] lg:top-[150px] lg:w-[238px] lg:translate-x-0", styles.flotar)}>
             <div className="-rotate-[3deg]">
               <Telefono
                 img={telInicio}
@@ -81,13 +81,13 @@ export function Hero() {
             </div>
           </div>
 
-          <Chip tono="rojo" className={cn("absolute left-0 top-[170px] sm:left-[6%] lg:left-[-2%] lg:top-[88px]", styles.aparece)} style={{ animationDelay: "0.9s" }}>
+          <Chip tono="rojo" className={cn("absolute bottom-[170px] left-0 sm:left-[6%] lg:bottom-auto lg:left-[3%] lg:top-[22px]", styles.aparece)} style={{ animationDelay: "0.9s" }}>
             1 orden demorada
           </Chip>
-          <Chip tono="ambar" className={cn("absolute right-0 top-[300px] sm:right-[6%] lg:right-auto lg:left-[6%] lg:top-[440px]", styles.aparece)} style={{ animationDelay: "1.3s" }}>
+          <Chip tono="ambar" className={cn("absolute bottom-[104px] right-0 sm:right-[6%] lg:bottom-auto lg:right-auto lg:left-[6%] lg:top-[440px]", styles.aparece)} style={{ animationDelay: "1.3s" }}>
             $ 215.000 en deudas pendientes
           </Chip>
-          <Chip tono="azul" className={cn("absolute bottom-[34px] left-0 sm:left-[6%] lg:bottom-[40px] lg:left-[30%]", styles.aparece)} style={{ animationDelay: "1.7s" }}>
+          <Chip tono="azul" className={cn("absolute bottom-[40px] left-0 sm:left-[6%] lg:bottom-[40px] lg:left-[30%]", styles.aparece)} style={{ animationDelay: "1.7s" }}>
             1 vehículo listo para entregar
           </Chip>
           <p className="absolute bottom-0 left-0 right-0 text-center text-[13px] text-carbon-300 lg:text-left">Pantalla real de AUTOMEK, con datos de ejemplo.</p>

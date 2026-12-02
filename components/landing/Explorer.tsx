@@ -37,8 +37,8 @@ type Vista = {
   chips: ChipVista[];
 };
 
-const A = "left-[-4px] top-[118px] lg:left-[1%] lg:top-[110px]";
-const B = "right-[-4px] top-[268px] lg:left-[5%] lg:right-auto lg:top-[330px]";
+const A = "left-[-4px] bottom-[122px] lg:bottom-auto lg:left-[3%] lg:top-[392px]";
+const B = "left-[-4px] bottom-[52px] lg:bottom-auto lg:left-[14%] lg:top-[466px]";
 
 /** Cada captura responde una pregunta que hoy el dueño contesta de memoria. Los ids son anclas de la medición: no cambiarlos. */
 const VISTAS: Vista[] = [
